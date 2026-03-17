@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SkillForge AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#00000A;--cyan:#00F5FF;--violet:#B060FF;--green:#39FF14;--pink:#FF2D78;
+  --w:#FFFFFF;--off:#E8F4FF;--sub:#8AAEC8;--muted:#4A6A84;
+  --glass:rgba(255,255,255,0.035);--glass2:rgba(255,255,255,0.06);
+  --gb:rgba(255,255,255,0.08);--gb2:rgba(255,255,255,0.13);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--w);font-family:"Rajdhani",sans-serif;min-height:100vh;overflow-x:hidden;}
+#galaxy{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.aurora-wrap{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.aurora{position:absolute;border-radius:60% 40% 70% 30%/50% 60% 40% 50%;filter:blur(70px);animation:auroraFloat ease-in-out infinite;opacity:0;}
+.a1{width:700px;height:300px;top:-100px;left:-100px;background:linear-gradient(135deg,rgba(0,245,255,0.18),rgba(0,200,180,0.12));animation-duration:18s;}
+.a2{width:600px;height:250px;top:20%;right:-150px;background:linear-gradient(135deg,rgba(176,96,255,0.16),rgba(100,50,200,0.1));animation-duration:22s;animation-delay:3s;}
+.a3{width:800px;height:200px;top:5%;left:20%;background:linear-gradient(90deg,rgba(57,255,20,0.07),rgba(0,245,255,0.09),rgba(176,96,255,0.08));animation-duration:28s;animation-delay:6s;}
+.a4{width:500px;height:280px;top:15%;right:10%;background:linear-gradient(135deg,rgba(0,245,255,0.1),rgba(57,255,20,0.06));animation-duration:20s;animation-delay:10s;}
+.a5{width:900px;height:180px;top:8%;left:-10%;background:linear-gradient(90deg,transparent,rgba(176,96,255,0.08),rgba(255,45,120,0.06),transparent);animation-duration:35s;animation-delay:2s;}
+@keyframes auroraFloat{0%{opacity:0;transform:translateY(0) scaleX(1);}15%{opacity:1;}50%{transform:translateY(30px) scaleX(1.1);}85%{opacity:0.8;}100%{opacity:0;transform:translateY(-10px) scaleX(0.95);}}
+.topline{position:fixed;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent);z-index:200;}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.018;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px;}
+.app{position:relative;z-index:10;max-width:940px;margin:0 auto;padding:0 18px 100px;}
+.hero{text-align:center;padding:70px 0 56px;position:relative;}
+.hero-bloom{position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,245,255,0.06) 0%,transparent 65%);pointer-events:none;}
+.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.22);padding:8px 22px;margin-bottom:30px;font-size:10px;letter-spacing:5px;color:var(--cyan);font-family:"Audiowide",monospace;}
+.bdot{width:6px;height:6px;background:var(--cyan);border-radius:50%;box-shadow:0 0 10px var(--cyan);animation:bdotPulse 2s infinite;}
+@keyframes bdotPulse{0%,100%{box-shadow:0 0 0 0 rgba(0,245,255,.5);}50%{box-shadow:0 0 0 8px rgba(0,245,255,0);}}
+.hero-title{font-family:"Audiowide",monospace;font-size:clamp(46px,10vw,90px);font-weight:400;line-height:.88;color:var(--w);letter-spacing:-1px;margin-bottom:4px;opacity:0;animation:riseIn .9s .1s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-title .gline{display:block;background:linear-gradient(135deg,#fff 0%,var(--cyan) 45%,var(--violet) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 40px rgba(0,245,255,.25));}
+.hero-title .sub-line{display:block;font-size:.36em;letter-spacing:16px;-webkit-text-fill-color:rgba(0,245,255,.7);color:rgba(0,245,255,.7);margin-top:8px;}
+.hero-sub{color:var(--off);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-top:20px;opacity:0;animation:riseIn .7s .25s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-sub em{color:var(--off);font-style:normal;}
+.divider{display:flex;align-items:center;gap:16px;max-width:240px;margin:26px auto 0;}
+.dl{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);}
+.dd{width:5px;height:5px;background:rgba(0,245,255,.5);transform:rotate(45deg);}
+@keyframes riseIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,0.025);border:1px solid var(--gb);padding:5px;margin-bottom:32px;opacity:0;animation:riseIn .5s .35s forwards;}
+.tab{flex:1;background:transparent;border:none;padding:13px 20px;font-family:"Audiowide",monospace;font-size:10px;letter-spacing:2px;color:var(--sub);cursor:pointer;transition:all .3s;text-transform:uppercase;border-radius:1px;}
+.tab.on{background:rgba(0,245,255,.07);color:var(--w);border:1px solid rgba(0,245,255,.18);}
+.tab:hover:not(.on){color:var(--off);}
+.panel{display:none;}
+.upzone{border:1px dashed rgba(0,245,255,.18);background:rgba(0,245,255,.015);padding:68px 28px;text-align:center;cursor:pointer;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;margin-bottom:16px;}
+.upzone::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(0,245,255,.05),transparent 60%);opacity:0;transition:opacity .4s;}
+.upzone:hover::before,.upzone.over::before{opacity:1;}
+.upzone:hover,.upzone.over{border-color:rgba(0,245,255,.4);transform:translateY(-3px);}
+.brk{position:absolute;width:18px;height:18px;transition:all .4s;}
+.brk.tl{top:10px;left:10px;border-top:1px solid var(--cyan);border-left:1px solid var(--cyan);}
+.brk.tr{top:10px;right:10px;border-top:1px solid var(--cyan);border-right:1px solid var(--cyan);}
+.brk.bl{bottom:10px;left:10px;border-bottom:1px solid var(--cyan);border-left:1px solid var(--cyan);}
+.brk.br{bottom:10px;right:10px;border-bottom:1px solid var(--cyan);border-right:1px solid var(--cyan);}
+.upzone:hover .brk,.upzone.over .brk{width:28px;height:28px;filter:drop-shadow(0 0 5px var(--cyan));}
+.up-icon{font-size:54px;display:block;margin-bottom:18px;animation:floatY 3s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(0,245,255,.3));}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.up-title{font-family:"Audiowide",monospace;font-size:17px;color:var(--w);letter-spacing:1px;margin-bottom:10px;}
+.up-sub{color:var(--off);font-size:14px;line-height:1.9;}
+.up-sub strong{color:var(--cyan);}
+#fi{display:none;}
+.ferr{background:rgba(255,45,120,.07);border:1px solid rgba(255,45,120,.2);color:#ff7096;padding:12px 18px;font-size:13px;margin-bottom:14px;display:none;}
+.vwrap{display:none;margin-bottom:16px;border:1px solid var(--gb);overflow:hidden;}
+.vwrap video{width:100%;max-height:330px;display:block;background:#000;}
+.vbar{background:rgba(255,255,255,.025);padding:10px 18px;display:flex;align-items:center;gap:14px;border-top:1px solid var(--gb);}
+.vname{font-family:"Audiowide",monospace;font-size:9px;letter-spacing:2px;color:var(--cyan);flex:1;}
+.vmeta{font-size:13px;color:var(--off);}
+.chbtn{background:transparent;border:1px solid var(--gb2);color:var(--sub);padding:5px 14px;font-size:10px;letter-spacing:2px;cursor:pointer;text-transform:uppercase;transition:all .2s;font-family:"Rajdhani",sans-serif;}
+.chbtn:hover{border-color:rgba(0,245,255,.35);color:var(--cyan);}
+.abtn{display:none;width:100%;padding:20px;background:transparent;border:1px solid rgba(0,245,255,.3);color:var(--w);font-family:"Audiowide",monospace;font-size:12px;letter-spacing:5px;cursor:pointer;transition:all .35s;position:relative;overflow:hidden;margin-bottom:30px;text-transform:uppercase;}
+.abtn::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,245,255,.08),transparent);transform:translateX(-100%);animation:sweep 3s infinite;}
+.abtn::after{content:"";position:absolute;inset:0;background:rgba(0,245,255,.025);}
+@keyframes sweep{0%,40%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.abtn span{position:relative;z-index:1;}
+.abtn:hover{border-color:var(--cyan);background:rgba(0,245,255,.05);box-shadow:0 0 40px rgba(0,245,255,.1);transform:translateY(-2px);}
+.ldg{display:none;text-align:center;padding:80px 20px;}
+.lring{width:96px;height:96px;margin:0 auto 28px;position:relative;}
+.lring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(0,245,255,.08);}
+.lring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--cyan);border-right-color:rgba(176,96,255,.6);animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.linner{position:absolute;inset:16px;border-radius:50%;border:1px solid rgba(0,245,255,.1);display:flex;align-items:center;justify-content:center;font-size:26px;animation:cspin 2.5s linear infinite;}
+@keyframes cspin{to{transform:rotate(-360deg);}}
+.ltitle{font-family:"Audiowide",monospace;font-size:12px;letter-spacing:5px;color:var(--w);margin-bottom:8px;animation:tpulse 1.6s infinite;}
+@keyframes tpulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+.lstep{color:var(--sub);font-size:13px;margin-bottom:22px;}
+.lframes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.lf{width:96px;height:55px;border:1px solid var(--gb);background:rgba(255,255,255,.02);overflow:hidden;opacity:0;animation:fadeUp .3s ease forwards;}
+.lf img{width:100%;height:100%;object-fit:cover;}
+@keyframes fadeUp{to{opacity:1;}}
+.results{display:none;}
+.r-hero{background:var(--glass2);border:1px solid var(--gb2);padding:26px 28px 22px;margin-bottom:18px;position:relative;overflow:hidden;}
+.r-top{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap;}
+.r-tag{background:rgba(0,245,255,.08);border:1px solid rgba(0,245,255,.2);padding:5px 14px;font-family:"Audiowide",monospace;font-size:9px;letter-spacing:4px;color:var(--cyan);align-self:flex-start;}
+.r-title{font-family:"Audiowide",monospace;font-size:20px;color:var(--w);flex:1;}
+.r-verd{font-size:13px;color:var(--off);line-height:1.6;font-weight:300;margin-top:4px;}
+.slbl{font-family:"Audiowide",monospace;font-size:9px;letter-spacing:5px;color:var(--sub);text-transform:uppercase;display:flex;align-items:center;gap:14px;margin:22px 0 13px;}
+.slbl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gb),transparent);}
+@media(min-width:540px){}
+.frow{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;}
+.frow::-webkit-scrollbar{height:2px;}.frow::-webkit-scrollbar-thumb{background:var(--cyan);}
+.fc{flex-shrink:0;width:116px;height:66px;border:1px solid var(--gb);overflow:hidden;position:relative;}
+.fc img{width:100%;height:100%;object-fit:cover;}
+.ftag{position:absolute;bottom:3px;right:3px;background:rgba(0,0,0,.85);color:var(--cyan);font-family:"Audiowide",monospace;font-size:7px;padding:2px 5px;}
+.ccard{background:var(--glass);border:1px solid var(--gb);margin-bottom:10px;overflow:hidden;opacity:0;animation:fadeUp .4s ease forwards;}
+.ccard:nth-child(1){animation-delay:.04s;}.ccard:nth-child(2){animation-delay:.1s;}.ccard:nth-child(3){animation-delay:.16s;}
+.cc-h{padding:13px 19px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--gb);background:rgba(255,255,255,.02);}
+.cc-t{font-family:"Audiowide",monospace;font-size:10px;letter-spacing:3px;color:var(--w);flex:1;text-transform:uppercase;}
+.bdg{padding:4px 12px;font-size:9px;letter-spacing:2px;font-family:"Audiowide",monospace;}
+.b-r{background:rgba(255,45,120,.08);color:#FF7096;border:1px solid rgba(255,45,120,.18);}
+.b-y{background:rgba(255,200,50,.07);color:#FFD166;border:1px solid rgba(255,200,50,.18);}
+.b-g{background:rgba(57,255,20,.07);color:var(--green);border:1px solid rgba(57,255,20,.18);}
+.cc-bd{padding:18px;}
+.fi{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--gb);}
+.fi:last-child{border-bottom:none;padding-bottom:0;}
+.fi-l{display:flex;flex-direction:column;align-items:center;padding-top:2px;}
+.fd{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.fd.r{background:var(--pink);}.fd.y{background:#FFD166;}.fd.g{background:var(--green);}
+.fln{width:1px;flex:1;background:var(--muted);margin-top:6px;}
+.fi-t{font-size:15px;font-weight:600;color:var(--w);margin-bottom:4px;}
+.fi-d{font-size:14px;color:var(--w);line-height:1.72;font-weight:400;}
+.fi-tip{display:inline-block;margin-top:9px;border-left:1px solid var(--cyan);padding:6px 12px;background:rgba(0,245,255,.04);font-size:12px;color:var(--cyan);line-height:1.55;}
+.vbox{margin:18px 0;padding:22px 26px;background:linear-gradient(135deg,rgba(0,245,255,.04),rgba(176,96,255,.03));border:1px solid rgba(0,245,255,.14);}
+.vbox::before{content:"COACH VERDICT";display:block;font-family:"Audiowide",monospace;font-size:9px;letter-spacing:5px;color:var(--cyan);margin-bottom:12px;}
+.vbox p{font-size:14px;line-height:1.85;color:var(--off);font-weight:300;}
+.rbtn{width:100%;background:transparent;border:1px solid var(--gb2);color:var(--sub);padding:13px;margin-top:16px;font-family:"Audiowide",monospace;font-size:9px;letter-spacing:4px;cursor:pointer;transition:all .25s;text-transform:uppercase;}
+.rbtn:hover{border-color:rgba(0,245,255,.3);color:var(--cyan);}
+.c-intro{text-align:center;padding:4px 0 22px;color:var(--sub);font-size:13px;line-height:1.9;border-bottom:1px solid var(--gb);margin-bottom:22px;}
+.c-intro strong{color:var(--w);}
+.c-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.cf{background:transparent;border:1px solid var(--gb);color:var(--sub);padding:8px 16px;font-family:"Audiowide",monospace;font-size:9px;letter-spacing:3px;cursor:pointer;transition:all .2s;text-transform:uppercase;}
+.cf.on,.cf:hover{border-color:rgba(0,245,255,.3);color:var(--w);background:rgba(0,245,255,.04);}
+.c-count{font-family:"Audiowide",monospace;font-size:11px;letter-spacing:3px;color:var(--off);margin-bottom:16px;}
+.c-count span{color:var(--cyan);}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
+.char-card{background:var(--glass);border:1px solid var(--gb);overflow:hidden;transition:all .3s;cursor:pointer;}
+.char-card:hover{border-color:rgba(0,245,255,.28);transform:translateY(-4px);}
+.char-card.hidden{display:none;}
+.char-card.exp{border-color:rgba(0,245,255,.35);}
+.cc-photo{position:relative;height:90px;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.cc-photo-em{font-size:48px;position:relative;z-index:1;filter:drop-shadow(0 0 20px rgba(255,255,255,.3));}
+.cc-photo-gradient{position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(transparent,var(--bg));}
+.tier-pos{position:absolute;top:8px;right:10px;font-family:"Audiowide",monospace;font-size:16px;}
+.role-pos{position:absolute;top:8px;left:10px;font-size:9px;letter-spacing:2px;padding:3px 9px;border:1px solid;font-family:"Audiowide",monospace;}
+.r-a{color:#FF8096;border-color:rgba(255,128,150,.25);background:rgba(255,128,150,.08);}
+.r-s{color:var(--green);border-color:rgba(57,255,20,.22);background:rgba(57,255,20,.05);}
+.r-sp{color:#7DD3FC;border-color:rgba(125,211,252,.22);background:rgba(125,211,252,.05);}
+.r-r{color:#FFD166;border-color:rgba(255,209,102,.22);background:rgba(255,209,102,.05);}
+.t-S{color:var(--cyan);text-shadow:0 0 14px var(--cyan);}
+.t-A{color:#FFD166;text-shadow:0 0 10px rgba(255,209,102,.5);}
+.t-B{color:var(--sub);}
+.t-C{color:var(--pink);}
+.cc-name-row{padding:10px 14px 0;border-bottom:1px solid var(--gb);}
+.cc-nm{font-family:"Audiowide",monospace;font-size:13px;color:var(--w);margin-bottom:4px;}
+.cc-skill-line{font-size:11px;color:var(--cyan);letter-spacing:1px;margin-bottom:6px;font-weight:600;}
+.cc-skill-desc{font-size:13px;color:var(--off);line-height:1.65;padding-bottom:10px;}
+.cc-cols{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--gb);}
+.cc-col{padding:12px 14px;}
+.cc-col:first-child{border-right:1px solid var(--gb);}
+.col-title{font-family:"Audiowide",monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;}
+.col-title.str{color:var(--green);}
+.col-title.wk{color:var(--pink);}
+.col-item{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:var(--w);line-height:1.6;margin-bottom:5px;font-weight:400;}
+.ci-dot{width:4px;height:4px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.cid-g{background:var(--green);}
+.cid-r{background:var(--pink);}
+.cc-counters{padding:10px 14px;border-bottom:1px solid var(--gb);}
+.counter-lbl{font-family:"Audiowide",monospace;font-size:8px;letter-spacing:3px;color:#FFD166;text-transform:uppercase;margin-bottom:7px;}
+.counter-pills{display:flex;flex-wrap:wrap;gap:5px;}
+.cpill{background:rgba(255,209,102,.06);border:1px solid rgba(255,209,102,.18);color:#FFD166;padding:3px 9px;font-size:10px;letter-spacing:1px;}
+.cc-detail{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.16,1,.3,1);}
+.char-card.exp .cc-detail{max-height:300px;}
+.cc-di{padding:12px 14px 14px;}
+.det-lbl{font-family:"Audiowide",monospace;font-size:8px;letter-spacing:3px;color:var(--sub);text-transform:uppercase;margin-bottom:7px;}
+.det-item{display:flex;gap:8px;font-size:12px;color:var(--off);line-height:1.65;margin-bottom:5px;}
+.di-dot{width:4px;height:4px;border-radius:50%;flex-shrink:0;margin-top:5px;background:var(--cyan);}
+.pairs-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
+.pair-pill{background:rgba(0,245,255,.05);border:1px solid rgba(0,245,255,.15);color:var(--cyan);padding:3px 9px;font-size:10px;letter-spacing:1px;}
+canvas{display:none;}
+#galaxy{display:block;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.02);}
+::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:2px;}
+@media(max-width:440px){.tabs{flex-direction:column;}.cgrid{grid-template-columns:1fr;}}
+
+.share-btn{position:fixed;bottom:28px;right:24px;z-index:500;background:rgba(0,245,255,0.07);border:1px solid rgba(0,245,255,0.35);color:var(--cyan);padding:14px 22px;font-family:"Audiowide",monospace;font-size:10px;letter-spacing:3px;cursor:pointer;text-transform:uppercase;display:flex;align-items:center;gap:10px;transition:all .3s;backdrop-filter:blur(12px);}
+.share-btn:hover{background:rgba(0,245,255,0.12);box-shadow:0 0 30px rgba(0,245,255,0.15);transform:translateY(-2px);}
+.share-btn svg{width:16px;height:16px;fill:none;stroke:var(--cyan);stroke-width:2;}
+.share-toast{position:fixed;bottom:90px;right:24px;z-index:600;background:rgba(0,0,0,0.85);border:1px solid rgba(0,245,255,0.3);color:var(--cyan);padding:10px 20px;font-family:"Audiowide",monospace;font-size:9px;letter-spacing:3px;backdrop-filter:blur(12px);opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none;}
+.share-toast.show{opacity:1;transform:translateY(0);}
+
+
+
+/* ═══ PROGRESS PANEL ═══ */
+.prog-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px;}
+@media(max-width:500px){.prog-stats{grid-template-columns:repeat(3,1fr);}}
+.prog-stat{background:var(--glass);border:1px solid var(--gb);padding:14px 10px;text-align:center;}
+.ps-val{font-family:"Audiowide",monospace;font-size:24px;margin-bottom:4px;}
+.ps-lbl{font-size:11px;color:var(--w);letter-spacing:1px;font-weight:500;}
+.section-lbl{font-family:"Audiowide",monospace;font-size:9px;letter-spacing:5px;color:var(--sub);text-transform:uppercase;display:flex;align-items:center;gap:14px;margin:22px 0 13px;}
+.section-lbl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gb),transparent);}
+.challenge-card{background:var(--glass);border:1px solid rgba(0,245,255,0.2);padding:20px;margin-bottom:4px;transition:all .3s;}
+.challenge-done{border-color:rgba(57,255,20,0.25);background:rgba(57,255,20,0.03);}
+.ch-top{display:flex;align-items:flex-start;gap:14px;}
+.ch-badge{font-size:28px;flex-shrink:0;}
+.ch-info{flex:1;}
+.ch-title{font-family:"Audiowide",monospace;font-size:9px;letter-spacing:4px;color:var(--cyan);margin-bottom:6px;}
+.challenge-done .ch-title{color:var(--green);}
+.ch-text{font-size:15px;color:var(--w);line-height:1.65;font-weight:500;}
+.ch-xp{font-family:"Audiowide",monospace;font-size:13px;color:#FFD166;white-space:nowrap;margin-left:8px;}
+.ch-btn{display:block;width:100%;margin-top:16px;padding:12px;background:rgba(0,245,255,0.06);border:1px solid rgba(0,245,255,0.3);color:var(--cyan);font-family:"Audiowide",monospace;font-size:9px;letter-spacing:4px;cursor:pointer;text-transform:uppercase;transition:all .3s;}
+.ch-btn:hover{background:rgba(0,245,255,0.12);}
+.ch-done-txt{margin-top:12px;font-size:13px;color:var(--off);letter-spacing:1px;}
+
+.hist-list{display:flex;flex-direction:column;gap:8px;margin-bottom:4px;}
+.hist-item{display:flex;align-items:center;gap:14px;background:var(--glass);border:1px solid var(--gb);padding:12px 16px;}
+.hist-score{font-family:"Audiowide",monospace;font-size:28px;min-width:52px;text-align:center;text-shadow:0 0 16px currentColor;}
+.hist-info{flex:1;}
+.hist-verdict{font-size:14px;color:var(--w);line-height:1.5;margin-bottom:3px;}
+.hist-date{font-size:12px;color:var(--off);font-family:"Audiowide",monospace;letter-spacing:1px;}
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;padding-bottom:20px;}
+.badge-item{background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.22);padding:14px 8px;text-align:center;transition:all .3s;cursor:default;}
+.badge-item:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(255,209,102,0.1);}
+.badge-locked{background:rgba(255,255,255,0.02);border-color:rgba(255,255,255,0.06);opacity:0.4;filter:grayscale(1);}
+.badge-icon{font-size:28px;display:block;margin-bottom:7px;}
+.badge-name{font-family:"Audiowide",monospace;font-size:9px;letter-spacing:1px;color:var(--w);line-height:1.4;font-weight:500;}
+.badge-locked .badge-name{color:var(--sub);}
+</style>
+</head>
+<body>
+<canvas id="galaxy"></canvas>
+<div class="aurora-wrap"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><div class="aurora a4"></div><div class="aurora a5"></div></div>
+<div class="grain"></div>
+<div class="topline"></div>
+<div class="app">
+
+  </div>
+  <div class="hero">
+    <div class="hero-bloom"></div>
+    <div class="badge"><div class="bdot"></div>AI Gaming Coach · Powered by Claude</div>
+    <h1 class="hero-title"><span class="gline">SKILLFORGE</span><span class="sub-line">A I</span></h1>
+    <p class="hero-sub"><em>Upload gameplay</em> &nbsp;·&nbsp; AI analyzes everything &nbsp;·&nbsp; <em>Get better faster</em></p>
+    <div class="divider"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" id="tab-analyze" onclick="swTab('analyze')">Analyze Gameplay</button>
+    <button class="tab" id="tab-chars" onclick="swTab('chars')">Character Guide (50+)</button>
+    <button class="tab" id="tab-progress" onclick="swTab('progress')">My Progress</button>
+  </div>
+  <div class="panel" id="panel-analyze" style="display:block">
+    <div class="upzone" id="uz" onclick="document.getElementById('fi').click()">
+      <div class="brk tl"></div><div class="brk tr"></div><div class="brk bl"></div><div class="brk br"></div>
+      <span class="up-icon">🔥</span>
+      <div class="up-title">Drop Your Free Fire Clip</div>
+      
+      <input type="file" id="fi" accept="video/*" onchange="handleFile(event)"/>
+    </div>
+    <div class="ferr" id="ferr"><span id="ferrm"></span></div>
+    <div class="vwrap" id="vwrap">
+      <video id="vel" controls playsinline></video>
+      <div class="vbar">
+        <span class="vname" id="vname">-</span>
+        <span class="vmeta" id="vmeta">-</span>
+        <button class="chbtn" onclick="chgV()">Change</button>
+      </div>
+    </div>
+    <button class="abtn" id="abtn" onclick="analyze()"><span>ANALYZE MY GAMEPLAY</span></button>
+    <div class="ldg" id="ldg">
+      <div class="lring"><div class="linner">🔥</div></div>
+      <div class="ltitle">Analyzing Your Gameplay</div>
+      <div class="lstep" id="lstep">Extracting frames...</div>
+      <div class="lframes" id="lframes"></div>
+    </div>
+    <div class="results" id="results"></div>
+  </div>
+  <div class="panel" id="panel-chars" style="display:none">
+    <div class="c-intro"><strong>50+ Free Fire Characters</strong> — every skill, strength, weakness and counter analyzed.<br/>Tap any card to see full details. Use filters to find by role.</div>
+    <div class="c-filters">
+      <button class="cf on" onclick="filterC(this,'all')">All</button>
+      <button class="cf" onclick="filterC(this,'a')">Aggressive</button>
+      <button class="cf" onclick="filterC(this,'s')">Survival</button>
+      <button class="cf" onclick="filterC(this,'sp')">Support</button>
+      <button class="cf" onclick="filterC(this,'r')">Recon</button>
+    </div>
+    <div class="c-count">Showing <span id="ccount">0</span> characters</div>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+  <div class="panel" id="panel-progress" style="display:none"></div>
+
+</div>
+<canvas id="canvas"></canvas>
+<script>
+// ==============================
+// PASTE YOUR API KEY HERE BELOW
+var ANTHROPIC_API_KEY = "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";
+// ==============================
+
+// GALAXY CANVAS
+(function(){
+  var c=document.getElementById("galaxy");
+  if(!c)return;
+  var ctx=c.getContext("2d");
+  var W,H,stars=[],shooters=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  resize();
+  window.addEventListener("resize",function(){resize();init();});
+  var starColors=["#FFFFFF","#E8F0FF","#FFE8D0","#C8E8FF"];
+  var milkyColors=["rgba(200,220,255,0.9)","rgba(255,240,200,0.7)","rgba(180,200,255,0.8)"];
+  function init(){
+    stars=[];
+    for(var i=0;i<300;i++){stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+0.2,a:Math.random()*0.7+0.15,tw:Math.random()*Math.PI*2,sp:Math.random()*0.02+0.005,col:starColors[Math.floor(Math.random()*starColors.length)]});}
+    for(var i=0;i<450;i++){var t=Math.random();stars.push({x:W*0.1+W*0.8*t,y:H*0.05+H*0.5*t+Math.random()*110-55,r:Math.random()*0.8+0.1,a:Math.random()*0.45+0.08,tw:Math.random()*Math.PI*2,sp:Math.random()*0.013+0.003,col:milkyColors[Math.floor(Math.random()*milkyColors.length)],m:1});}
+    stars.push({type:"nb",x:W*0.35,y:H*0.25,r:180,a:0.018,col:"rgba(150,180,255,"});
+    stars.push({type:"nb",x:W*0.55,y:H*0.32,r:220,a:0.015,col:"rgba(180,100,255,"});
+    stars.push({type:"nb",x:W*0.45,y:H*0.22,r:160,a:0.012,col:"rgba(100,200,255,"});
+  }
+  function spawnShooter(){
+    if(Math.random()<0.004){shooters.push({x:Math.random()*W*0.8,y:Math.random()*H*0.4,vx:6+Math.random()*5,vy:3+Math.random()*3,len:100+Math.random()*80,a:1});}
+  }
+  function draw(){
+    requestAnimationFrame(draw);
+    ctx.clearRect(0,0,W,H);
+    var i;
+    for(i=0;i<stars.length;i++){
+      var s=stars[i];
+      if(s.type==="nb"){
+        var g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r);
+        g.addColorStop(0,s.col+s.a+")");g.addColorStop(1,s.col+"0)");
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+      } else {
+        s.tw+=s.sp;
+        var alpha=s.a*(0.6+0.4*Math.sin(s.tw));
+        ctx.globalAlpha=alpha;ctx.fillStyle=s.col;
+        ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+      }
+    }
+    spawnShooter();
+    var alive=[];
+    for(i=0;i<shooters.length;i++){
+      var sh=shooters[i];
+      if(sh.a>0){
+        ctx.globalAlpha=sh.a;
+        var sg=ctx.createLinearGradient(sh.x,sh.y,sh.x-sh.vx*sh.len/8,sh.y-sh.vy*sh.len/8);
+        sg.addColorStop(0,"rgba(0,245,255,0.9)");sg.addColorStop(1,"rgba(0,245,255,0)");
+        ctx.strokeStyle=sg;ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.moveTo(sh.x,sh.y);ctx.lineTo(sh.x-sh.vx*sh.len/8,sh.y-sh.vy*sh.len/8);ctx.stroke();
+        sh.x+=sh.vx;sh.y+=sh.vy;sh.a-=0.025;alive.push(sh);
+      }
+    }
+    shooters=alive;
+    ctx.globalAlpha=1;
+  }
+  init();draw();
+})();
+
+// CHARACTER DATA
+var CHARS=[
+  {id:"alok",n:"DJ Alok",em:"🎧",role:"sp",tier:"S",bg:"linear-gradient(135deg,#001a2e,#003355)",
+   skill:"Drop the Beat",sd:"Creates 5m aura: 5HP/s heal for 5s + 10% move speed for entire squad.",
+   str:["Heals entire squad in AoE without using any items","Movement boost helps escape and push simultaneously","Works mid-fight passively — no pause needed","Pairs well with almost every other character"],
+   wk:["Enemies bait the skill then rush before 45s cooldown resets","Squad must stay within 5m — hard in chaotic fights","Beginners forget to activate during panic moments"],
+   counters:["Skyler forces movement outside the aura range","Burst damage outpaces 5HP/s healing rate","Hayato at low HP can trade through the aura"],
+   pairs:["Jota","Hayato","Kelly"],best:"Mid-range squad fights where all 4 players benefit from the healing aura"},
+  {id:"k",n:"K (Booyah)",em:"🤸",role:"sp",tier:"S",bg:"linear-gradient(135deg,#001f10,#003320)",
+   skill:"Master of All",sd:"Two modes: Jiujitsu gives team +500% EP conversion rate. Psychology restores 2EP/0.2s plus HP after recovery.",
+   str:["Best sustained healing in the game — never runs out of recovery","Jiujitsu converts ALL EP items instantly for entire squad","Two modes cover both solo sustain and team support scenarios"],
+   wk:["Mode switch has 3 second delay — dangerous mid-fight","Needs EP items stocked constantly to be effective","Zero offensive capability — purely sustain"],
+   counters:["Fast rushers prevent standing still to heal","Zone pressure depletes HP faster than EP conversion rate"],
+   pairs:["Alok","Jota","Hayato"],best:"Late game final circles and extended ranked matches"},
+  {id:"chrono",n:"Chrono",em:"⏱️",role:"s",tier:"A",bg:"linear-gradient(135deg,#1a0030,#300050)",
+   skill:"Time Turner",sd:"Creates a force field blocking 600 damage. You can shoot through it. Lasts 6 seconds.",
+   str:["Blocks up to 600 incoming damage — massive protection","You can shoot through the field while fully protected","Last resort survival tool when completely cornered"],
+   wk:["Fully rooted — cannot move at all during the shield","Skilled enemies wait 6 seconds then overwhelm you instantly","Skyler and Xayne destroy the field directly","Totally predictable — enemies count down and rush"],
+   counters:["Skyler (destroys shield directly)","Xayne (+80% damage to force field)","Grenades thrown around the field"],
+   pairs:["Alok","K","Jota"],best:"Last resort when cornered with zero escape routes — not a primary tactic"},
+  {id:"skyler",n:"Skyler",em:"🎵",role:"a",tier:"A",bg:"linear-gradient(135deg,#2a0015,#440025)",
+   skill:"Riptide Rhythm",sd:"Sonic wave (85m range) destroys ALL Gloo Walls in path. Each wall destroyed restores HP.",
+   str:["Hard counter to Gloo Wall players — clears entire path instantly","HP restoration per wall enables sustained aggression","85m range allows safe distance clearing"],
+   wk:["Useless if enemies are not using Gloo Walls at all","60 second cooldown — a miss means a long wait","Chrono force field blocks the wave completely"],
+   counters:["Chrono shield neutralizes the skill","Players inside buildings avoid it entirely"],
+   pairs:["Jota","Jai","Kelly"],best:"Ranked mode where every opponent uses Gloo Walls for cover"},
+  {id:"jota",n:"Jota",em:"🏍️",role:"a",tier:"A",bg:"linear-gradient(135deg,#1a0800,#331500)",
+   skill:"Sustained Raids",sd:"Restores HP instantly on shotgun or SMG kills. Also gives small HP on every hit.",
+   str:["Best aggressive healing — rewarded with HP for every kill","Perfect synergy with shotgun close-range style","Rewards the correct habit: push hard and get kills"],
+   wk:["Requires a kill to trigger main heal — useless if missing shots","No benefit in long-range sniper fights","Third-party after a fight still leaves you low HP"],
+   counters:["Hayato armor pen at low HP can one-shot before Jota heals","Gloo Wall camping denies the close fight Jota needs"],
+   pairs:["Skyler","Jai","Kelly"],best:"Close range rush gameplay with shotgun as primary weapon"},
+  {id:"jai",n:"Jai",em:"🚔",role:"a",tier:"A",bg:"linear-gradient(135deg,#001525,#002040)",
+   skill:"Raging Reload",sd:"After knocking down an enemy, auto-reloads 30% of AR, SMG, or Shotgun magazine immediately.",
+   str:["Always ready for next enemy — partial magazine after every kill","Critical in squad wipes — no reload delay between eliminations","Completely passive — automatic, never forget to activate"],
+   wk:["Only triggers on knock — missed shots means no reload","Useless in sniper fights or fights you cannot win fast","Zero defensive capability whatsoever"],
+   counters:["Teammates finishing knocked enemies prevents auto-reload trigger"],
+   pairs:["Jota","Skyler","Alok"],best:"Squad fights where chaining multiple quick kills is your style"},
+  {id:"xayne",n:"Xayne",em:"⚡",role:"a",tier:"A",bg:"linear-gradient(135deg,#250015,#3a0025)",
+   skill:"Xtreme Encounter",sd:"Instantly gain 100 temporary HP for 15 seconds. Deal 80% extra damage to Gloo Walls and Chrono shields.",
+   str:["Hard counter to both Gloo Walls AND Chrono simultaneously","100 temp HP surge enables extremely aggressive pushes","Clears defensive setups in seconds"],
+   wk:["15 second window requires perfect timing — waste it and exposed","Temporary HP disappears after 15s leaving base HP","Beginners constantly mistime activation"],
+   counters:["Jota sustains through the 15s window by getting kills","High mobility prevents clean shots during the window"],
+   pairs:["Jota","Jai"],best:"Aggressive push against Gloo Wall heavy squads or Chrono users"},
+  {id:"dbee",n:"D-Bee",em:"🕺",role:"a",tier:"A",bg:"linear-gradient(135deg,#0d001a,#1a0033)",
+   skill:"Bullet Beats",sd:"While moving and firing, movement speed +5% and accuracy +35%.",
+   str:["Best run-and-gun character in the game","Accuracy bonus while moving makes hit-scan very powerful","Passive — always active, zero management needed"],
+   wk:["Zero benefit when standing still","Less effective in long-range stationary fights","No survivability or healing benefit at all"],
+   counters:["Stationary players with cover negate the moving bonus entirely"],
+   pairs:["Jota","Kelly","Jai"],best:"Aggressive rushing and run-and-gun playstyle"},
+  {id:"shirou",n:"Shirou",em:"🏹",role:"r",tier:"A",bg:"linear-gradient(135deg,#151500,#252500)",
+   skill:"Damage Delivered",sd:"After being hit, tags the shooter for 6s. First shot on tagged enemy has 100% armor penetration.",
+   str:["100% armor pen first shot on tagged enemies is devastating","Tags attackers even through walls for 6 seconds","Passive — activates automatically when hit"],
+   wk:["Must be hit first to activate — a risky condition","Only first shot gets armor pen — must be accurate","Enemies aware of Shirou will avoid follow-up shots"],
+   counters:["Wukong camouflage prevents initial hit that triggers tagging"],
+   pairs:["Jai","Jota"],best:"Counterattack playstyle — punish enemies who shoot you first"},
+  {id:"tatsuya",n:"Tatsuya",em:"🏄",role:"s",tier:"A",bg:"linear-gradient(135deg,#001020,#001f38)",
+   skill:"Inspiration",sd:"Passively increases sprint speed. Active: sprint while gliding for a few seconds.",
+   str:["High-speed tactical repositioning unlike any other character","Can cross open ground extremely fast","Sprint-glide confuses enemy tracking and aim"],
+   wk:["Active skill requires careful timing to maximize","Less useful in close-quarter building fights","Cooldown prevents constant use"],
+   counters:["Enemies with predictive aim can track the glide path"],
+   pairs:["Jota","Kelly"],best:"Aggressive flanking and fast rotation between engagement points"},
+  {id:"thiva",n:"Thiva",em:"⚡",role:"sp",tier:"A",bg:"linear-gradient(135deg,#001010,#002020)",
+   skill:"Vital Vibes",sd:"Revive speed +15%. After reviving an ally, both players gain 40HP.",
+   str:["Fastest revive in the game — critical in squad fights","Both players gain HP after revive — powerful sustain","Passive bonus on each successful revive"],
+   wk:["Only useful when teammates go down — inactive if squad stays alive","No offensive capability","Reduced value in solos and duos"],
+   counters:["Rapid squad wipes prevent revives from occurring"],
+   pairs:["Alok","K"],best:"Aggressive squad play where teammates frequently need reviving in combat"},
+  {id:"dimitri",n:"Dimitri",em:"🎸",role:"sp",tier:"A",bg:"linear-gradient(135deg,#100018,#1a0028)",
+   skill:"Healing Heartbeat",sd:"Creates a 3.5m healing zone — self and allies can self-revive inside it. Duration 10 seconds.",
+   str:["Allies can self-revive inside the zone — game-changing ability","Constant 3HP/s heal within the zone for all inside","Covers entire nearby squad simultaneously"],
+   wk:["Short 3.5m range — team must stay extremely close","60s cooldown is punishing if wasted","Enemies can rush the zone knowing your exact location"],
+   counters:["Grenades into the healing zone","Skyler wave destroys gloo walls protecting the zone"],
+   pairs:["Alok","K","Thiva"],best:"Defensive squad compositions in final circles"},
+  {id:"nairi",n:"Nairi",em:"🧊",role:"s",tier:"A",bg:"linear-gradient(135deg,#001520,#002535)",
+   skill:"Ice Iron",sd:"Enhances Gloo Wall HP significantly. After Gloo Wall is deployed, nearby allies gain 7HP.",
+   str:["Gloo Walls become much harder to destroy","Nearby ally heal on wall deployment creates offense-defense synergy","Makes walls last longer against Skyler and Xayne"],
+   wk:["Only benefits Gloo Wall users — no walls means useless skill","No direct combat offensive ability","Counter-meta if enemies all run Skyler"],
+   counters:["Skyler and Xayne can still overpower reinforced walls","Grenades and C4 bypass wall HP entirely"],
+   pairs:["Skyler","Alok"],best:"Defensive Gloo Wall heavy play in final circles"},
+  {id:"kenta",n:"Kenta",em:"🥋",role:"s",tier:"A",bg:"linear-gradient(135deg,#001010,#001e1e)",
+   skill:"Swordsman Wrath",sd:"Creates a defensive shield in front of you that blocks some damage from frontal shots.",
+   str:["Passive frontal damage reduction — always active","Reduces damage when peeking over cover","Stacks with armor for effective HP boost in peeking fights"],
+   wk:["Only frontal protection — flanks and backs take full damage","No active offensive component","Countered by enemies who flank your position"],
+   counters:["Any flank attack bypasses the frontal shield entirely"],
+   pairs:["Alok","K"],best:"Aggressive peeking fights where you consistently face enemies head-on"},
+  {id:"sonia",n:"Sonia",em:"🔬",role:"sp",tier:"A",bg:"linear-gradient(135deg,#0d001a,#180030)",
+   skill:"Nano-Armor",sd:"When HP drops below 50%, gain a damage-absorbing shield automatically. 60s cooldown.",
+   str:["Emergency shield activates automatically below 50% HP","Can save you from sudden lethal damage bursts","Passive activation — zero management needed"],
+   wk:["60s cooldown — effectively one save per fight","Shield does not last long before breaking under fire","Skilled enemies burst through the shield extremely quickly"],
+   counters:["Xayne +80% structure damage breaks the shield very fast","Hayato armor pen negates the shield benefit"],
+   pairs:["Alok","K"],best:"Players who frequently take heavy damage and need an automatic emergency save"},
+  {id:"otho",n:"Otho",em:"🔮",role:"r",tier:"A",bg:"linear-gradient(135deg,#0a0018,#12002a)",
+   skill:"Memory Mist",sd:"After knock or kill, reveals all enemies within 50m to entire squad.",
+   str:["Massive information burst after every kill — reveals nearby squad","50m range covers a huge area of the map","Passive — automatically triggers on every elimination"],
+   wk:["Only activates after kill or knock — need to win first","Information may come too late in very fast fights","No direct combat or healing advantage"],
+   counters:["No direct counter — pure information skill with no active component"],
+   pairs:["Moco","Clu"],best:"Squad coordination plays where information reveals control the fight outcome"},
+  {id:"ines",n:"Ines",em:"🌊",role:"s",tier:"A",bg:"linear-gradient(135deg,#001218,#001e28)",
+   skill:"Fluid Motion",sd:"After sliding, restores HP to self and nearby allies.",
+   str:["Sliding becomes a healing mechanism — aggressive movement equals sustain","Rewards fast movement playstyle naturally","AoE heal helps entire squad in close fights"],
+   wk:["Must slide to activate — limited on flat open terrain","Short range AoE means squad must be very close","Cooldown limits how frequently you can trigger it"],
+   counters:["Open terrain with no obstacles prevents sliding opportunities"],
+   pairs:["Kelly","Tatsuya"],best:"Mobile aggressive players who constantly use terrain for movement"},
+  {id:"orion",n:"Orion",em:"🌌",role:"a",tier:"A",bg:"linear-gradient(135deg,#00051a,#000d2e)",
+   skill:"Void",sd:"For each HP of damage dealt to shields, you gain HP. Works against Chrono and armor.",
+   str:["Direct counter to Chrono — heals FROM attacking the shield","Aggressive shield destruction generates HP sustain","Unique offensive-sustain loop that rewards aggression"],
+   wk:["Only activates against shield or armor damage specifically","Useless against enemies without Chrono active","Timing dependent — must be in the right fight"],
+   counters:["Enemies without shields deny all skill activation entirely"],
+   pairs:["Jota","Jai"],best:"Specifically targeting Chrono users or heavily armored opponents"},
+  {id:"hayato",n:"Hayato",em:"🗡️",role:"a",tier:"B",bg:"linear-gradient(135deg,#200000,#380000)",
+   skill:"Bushido",sd:"Passive: Every 10% HP lost increases armor penetration by 7.5%. At 10HP equals 60%+ pen.",
+   str:["Passive — always active, zero cooldown to manage","Devastating vs armored players when HP is critically low","Best for naturally aggressive risk-taking players"],
+   wk:["Must stay at dangerously low HP to be effective","Burst damage kills before armor penetration matters","One mistake means instant elimination"],
+   counters:["Alok healing removes the low HP condition you need","Burst weapons before he can trade kill him instantly"],
+   pairs:["Alok","Jota","K"],best:"Late game desperate fights when already low HP vs armored opponents"},
+  {id:"wukong",n:"Wukong",em:"🐒",role:"r",tier:"B",bg:"linear-gradient(135deg,#0a1500,#142200)",
+   skill:"Camouflage",sd:"Transforms into a bush for 10 seconds. Stops if you move or shoot. 200 second cooldown.",
+   str:["Completely unexpected repositioning across open terrain","Excellent for ambush setups and surprise entries","Closes distance to enemies completely unseen"],
+   wk:["200 second cooldown — essentially once per match","Cannot shoot in bush form — zero combat during camouflage","Headphone users hear bush movement clearly"],
+   counters:["Audio tracking reveals movement sound","Grenade spam forces position change and breaks camouflage"],
+   pairs:["Kelly","Jota"],best:"Very specific ambush plays — not viable as a daily main character"},
+  {id:"kelly",n:"Kelly",em:"🏃",role:"s",tier:"B",bg:"linear-gradient(135deg,#001020,#002035)",
+   skill:"Sprinting",sd:"Sprint speed permanently +6% (passive). Always active, zero management required.",
+   str:["Always on — completely automatic benefit","Best rotation speed for reaching zones first","Quick flanks and repositioning between cover pieces"],
+   wk:["Zero combat advantage — purely movement stat","Alok provides speed AND healing — much more valuable","6% speed difference is small and situational"],
+   counters:["Any character with combat skills beats Kelly in actual fights"],
+   pairs:["Wukong","Jota"],best:"Players relying entirely on superior positioning and constant rotation"},
+  {id:"moco",n:"Moco",em:"💻",role:"r",tier:"B",bg:"linear-gradient(135deg,#001515,#002222)",
+   skill:"Hacker Eye",sd:"Tags enemies hit by your bullets for 5 seconds — location visible to entire squad on minimap.",
+   str:["Entire squad tracks tagged enemy positions — huge info advantage","5 seconds of live tracking coordinates full squad pushes","Passive — triggers automatically on any successful hit"],
+   wk:["Requires your bullet to land first — useless if missing shots","Tag info only valuable if squad watches minimap","Solo players gain very limited benefit from this"],
+   counters:["Enemies inside Gloo Walls prevent the initial tagging shot"],
+   pairs:["K","Alok"],best:"Coordinated squad play where sharing information wins the fight"},
+  {id:"a124",n:"A124",em:"🤖",role:"s",tier:"B",bg:"linear-gradient(135deg,#001515,#003030)",
+   skill:"Thrill of Battle",sd:"Instantly converts 60 EP to HP in 4 seconds on demand. 35 second cooldown.",
+   str:["Immediate HP conversion without opening inventory mid-combat","Reliable 35 second cooldown for consistent use","Converts exactly when you choose — fully controllable timing"],
+   wk:["Requires EP to convert — empty EP means useless skill completely","Less powerful than K who benefits the entire team","Only 60EP per activation — not a full heal by any means"],
+   counters:["Fast rushers who attack before you have time to convert EP"],
+   pairs:["K","Alok"],best:"Players who consistently collect cola and mushrooms every single match"},
+  {id:"laura",n:"Laura",em:"🔭",role:"r",tier:"B",bg:"linear-gradient(135deg,#0f0015,#1a0025)",
+   skill:"Sharp Shooter",sd:"+10 accuracy when scoped in (passive). Higher levels increase the bonus further.",
+   str:["Always on — zero management required","Strong accuracy gain for dedicated sniper players","Consistent edge in all long-range scoped engagements"],
+   wk:["Only benefits scoped weapons — zero value in close combat","Forced close range means Laura has no advantage whatsoever","Better characters provide value at all engagement ranges"],
+   counters:["Rushing Laura forces close range where the skill is completely useless"],
+   pairs:["Rafael","Moco"],best:"Dedicated sniper players on open maps — zero value for mixed combat styles"},
+  {id:"rafael",n:"Rafael",em:"🎯",role:"r",tier:"B",bg:"linear-gradient(135deg,#101000,#1c1c00)",
+   skill:"Dead Silent",sd:"Silences sniper and marksman rifle shots. Higher levels slow knocked enemy HP drain.",
+   str:["Silenced sniper means enemies cannot locate your position","Knocked enemies drain slower — prevents last-second revives","Strong psychological stealth advantage at range"],
+   wk:["Only AR and shotgun fights gain absolutely nothing from this","Extremely situational — map and game mode dependent","Zero value once close combat becomes unavoidable"],
+   counters:["Aggressive rushers force close range where the skill does nothing"],
+   pairs:["Laura","Moco"],best:"Passive edge-of-zone sniping only — not for active fighters"},
+  {id:"steffie",n:"Steffie",em:"🎨",role:"s",tier:"B",bg:"linear-gradient(135deg,#001020,#001530)",
+   skill:"Painted Refuge",sd:"Creates graffiti reducing explosive damage 15% and bullet damage 5% in the area.",
+   str:["Passive damage reduction for entire squad in the zone","Useful in final circles and building fights","Stacks with other defensive measures naturally"],
+   wk:["Static — enemies go around or destroy it completely","Very small bullet damage reduction of only 5%","Low impact in fast moving fights"],
+   counters:["Skyler wave can clear the graffiti area","Mobile enemies simply avoid the zone entirely"],
+   pairs:["Alok","K"],best:"Defensive final circle play in fixed positions with limited movement"},
+  {id:"leon",n:"Leon",em:"🌊",role:"s",tier:"B",bg:"linear-gradient(135deg,#001825,#002e40)",
+   skill:"Buzzing Waves",sd:"After combat ends, restores 3HP/s while standing still without needing any items.",
+   str:["Passive healing without any items required","Zero cooldown — constant availability throughout match","Good for slow methodical patient players"],
+   wk:["Very slow — 3HP/s barely matters in practice","Only works outside combat — not a fight-saver at all","Must stand still which is dangerous in open areas"],
+   counters:["Aggressive rushers do not allow standing still to heal up"],
+   pairs:["K","Alok"],best:"Long survival matches where time between fights allows passive recovery"},
+  {id:"luqueta",n:"Luqueta",em:"⚽",role:"a",tier:"B",bg:"linear-gradient(135deg,#1a0f00,#2e1a00)",
+   skill:"Hat Trick",sd:"Max HP increases by 18 with each kill, up to 35 extra HP maximum.",
+   str:["Snowballing HP advantage grows with every kill","Extra HP is permanent for the duration of the match","Best character to carry squad when on a kill streak"],
+   wk:["Useless if you do not get early kills to start snowballing","Snowball mechanic — lost benefit if you die","No advantage at all in the cold early game"],
+   counters:["Hayato at low HP can negate the HP advantage entirely","Burst weapons delete before extra HP matters in a fight"],
+   pairs:["Jota","Jai"],best:"Players confident in getting early kills consistently to snowball the match"},
+  {id:"maxim",n:"Maxim",em:"🍄",role:"s",tier:"B",bg:"linear-gradient(135deg,#001000,#001800)",
+   skill:"Gluttony",sd:"Increases mushroom eating speed 25% and medkit use speed 25%.",
+   str:["Significantly faster healing in fights with items","Pairs perfectly with mushroom-heavy inventory play","Reduces the dangerous window while healing"],
+   wk:["Zero combat capability — purely healing speed stat","Only useful with mushrooms and medkits in inventory","Outclassed by characters combining combat with healing"],
+   counters:["Aggressive rushers do not allow any healing windows at all"],
+   pairs:["K","A124"],best:"Players who hoard healing items and want to use them faster and safer"},
+  {id:"clu",n:"Clu",em:"🔍",role:"r",tier:"B",bg:"linear-gradient(135deg,#0a001a,#150030)",
+   skill:"Tracing Steps",sd:"Reveals location of non-prone enemies within 50m to the entire squad.",
+   str:["Massive information advantage — know all nearby enemy positions","Affects entire squad for coordinated pushes and flanks","50m range covers most common fight scenarios"],
+   wk:["Enemies who go prone are completely invisible to the skill","Requires activation — timed skill with cooldown","Much less useful in solo play"],
+   counters:["Prone positioning defeats the skill detection entirely"],
+   pairs:["Moco","Alok"],best:"Coordinated squad that uses information to set up devastating pushes"},
+  {id:"dasha",n:"Dasha",em:"🧗",role:"a",tier:"B",bg:"linear-gradient(135deg,#1a0000,#2a0000)",
+   skill:"Partying On",sd:"Reduces recoil by 6-10%, max recoil by 6-10%, reload time by 4-6%, and recoil after landing by 80%.",
+   str:["Significantly reduces recoil — easier full-auto spray control","Jumping and landing without losing accuracy dramatically","Great for aggressive mobile fighting style"],
+   wk:["Only noticeable at maximum skill level","No survivability or healing benefit whatsoever","Outclassed by combat characters with more direct impact"],
+   counters:["Characters with natural sustain outfight Dasha in extended fights"],
+   pairs:["Jai","Jota"],best:"Players who want better recoil control for aggressive full-auto fights"},
+  {id:"caroline",n:"Caroline",em:"💎",role:"a",tier:"B",bg:"linear-gradient(135deg,#15001a,#25002e)",
+   skill:"Agility",sd:"+8% movement speed when holding a shotgun.",
+   str:["Fastest shotgun rush character in the entire game","Passive — always active with shotgun equipped","Great for close-range aggressive room entries"],
+   wk:["Only active when holding shotgun — switch weapon and lose speed","Very situational and highly map dependent","Outclassed by K and Alok in most standard scenarios"],
+   counters:["Long-range fighters prevent the close engagement Caroline needs"],
+   pairs:["Jota","Jai"],best:"Dedicated shotgun rush players in close-range buildings and maps"},
+  {id:"andrew",n:"Andrew",em:"🛡️",role:"s",tier:"B",bg:"linear-gradient(135deg,#001520,#002535)",
+   skill:"Armor Specialist",sd:"Armor durability loss reduced by 2-8% (passive).",
+   str:["Passive — always active, zero management required","Armor lasts significantly longer across multiple fights","Good for long matches where armor degrades between fights"],
+   wk:["Effect is subtle and hard to notice in individual fights","No combat advantage whatsoever","Outclassed by active-skill characters in any fight"],
+   counters:["High burst damage ignores the small armor advantage entirely"],
+   pairs:["K","Alok"],best:"Long ranked matches where multiple fights degrade armor durability significantly"},
+  {id:"kapella",n:"Kapella",em:"🎤",role:"sp",tier:"B",bg:"linear-gradient(135deg,#0d0015,#1a0025)",
+   skill:"Healing Song",sd:"Increases all HP recovery effects +10%. Reduces ally HP loss when knocked -20%.",
+   str:["Buffs every single healing item and skill in the game","Reduces knocked ally bleedout — more time to revive them","Extremely valuable in squad compositions with heavy healers"],
+   wk:["Passive effect is hard to notice in isolation","Individual combat capability is very low","Only powerful when combined with K or Alok"],
+   counters:["No direct counter — passive support that amplifies existing healing"],
+   pairs:["Alok","K","Jota"],best:"Healing-focused squad compositions for extended ranked matches"},
+  {id:"notora",n:"Notora",em:"🏥",role:"sp",tier:"B",bg:"linear-gradient(135deg,#001a10,#002e1a)",
+   skill:"Headstrong",sd:"Every 4 seconds, restores 5HP to all squad members inside a vehicle.",
+   str:["Passive healing for entire squad during vehicle rotation","Zero resource cost — completely automatic","Excellent for aggressive vehicle-based early game rotations"],
+   wk:["Only works inside a vehicle — useless the moment you get out","Squad must be in the same vehicle to benefit at all","Situational — heavily depends on the map phase and vehicle availability"],
+   counters:["Getting the squad out of the vehicle immediately stops all healing"],
+   pairs:["Alok","K"],best:"Early game vehicle-heavy rotations across large open maps"},
+  {id:"wolfrahh",n:"Wolfrahh",em:"🐺",role:"a",tier:"B",bg:"linear-gradient(135deg,#100000,#1e0000)",
+   skill:"Cowabunga",sd:"For every kill, reduces incoming headshot damage. Damage reduction scales with kill count.",
+   str:["Passive headshot damage reduction — always active","Scales with kills — grows stronger in the late game","Zero management required whatsoever"],
+   wk:["Effect is very small in the early game with few kills","No healing or aggressive combat enhancement","Outclassed by characters with stronger active abilities"],
+   counters:["Body shot focused weapons bypass the headshot damage reduction"],
+   pairs:["Jota","Jai"],best:"Players who get consistent kills and want passive damage reduction that snowballs"},
+  {id:"antonio",n:"Antonio",em:"🎩",role:"s",tier:"B",bg:"linear-gradient(135deg,#150010,#250020)",
+   skill:"Gangster Spirit",sd:"Starts each match with 25-35 bonus HP above the normal maximum.",
+   str:["Extra starting HP is a free advantage in every first fight","No cooldown — permanent benefit at match start","Gives buffer against ambush deaths in the early game"],
+   wk:["Bonus HP only applies at the start of the match — not between fights","Bonus is relatively small compared to healing characters","No active combat ability at all"],
+   counters:["Any character with combat sustain makes the starting HP advantage irrelevant quickly"],
+   pairs:["Jota","Jai"],best:"Aggressive early game drop fighters who need a first-fight edge over opponents"},
+  {id:"kla",n:"Kla",em:"🥊",role:"a",tier:"C",bg:"linear-gradient(135deg,#1a0500,#2e0a00)",
+   skill:"Muay Thai",sd:"Fist damage +400% (passive).",
+   str:["Extremely powerful fist attacks — one punch knockout potential","Can save ammo in very close range situations","Passive — always active without any management"],
+   wk:["Only melee fists — useless in gun fights which is 99% of matches","No benefit in any ranged combat scenario at all","Extremely niche gimmick character with almost no ranked viability"],
+   counters:["Any gun fight at any range counters Kla completely and instantly"],
+   pairs:["Kelly"],best:"Meme plays only — not viable in any serious ranked gameplay situation"},
+  {id:"miguel",n:"Miguel",em:"🎖️",role:"a",tier:"B",bg:"linear-gradient(135deg,#0a0500,#181000)",
+   skill:"Crazy Slayer",sd:"Earns 80 EP per kill.",
+   str:["EP generation means free healing resource on every kill","Synergizes perfectly with K for instant HP conversion","Self-sustaining in fights where you consistently get kills"],
+   wk:["Requires kills to generate EP — useless if missing shots","No direct combat advantage in the fight itself","Outclassed by Jota who gives HP directly without needing conversion"],
+   counters:["Characters who prevent kills by healing through damage shut down EP generation"],
+   pairs:["K","Jota"],best:"Aggressive players who pair with K and want constant EP generation for healing"},
+  {id:"paloma",n:"Paloma",em:"🕊️",role:"r",tier:"B",bg:"linear-gradient(135deg,#100010,#1c001c)",
+   skill:"Arms-dealing",sd:"AR ammo does not take up any inventory space.",
+   str:["Carry vastly more AR ammo without sacrificing inventory slots","Freed up inventory for more Gloo Walls and healing items","Never run out of AR ammo in any extended fight"],
+   wk:["Only benefits AR ammo — all other ammo types still take space","No direct combat advantage — purely logistical inventory skill","Outclassed by characters with actual fight impact"],
+   counters:["No specific counters — situational inventory advantage only"],
+   pairs:["Jai","Jota"],best:"AR-focused players who want to carry maximum healing and Gloo Wall supplies"},
+  {id:"shani",n:"Shani",em:"⚙️",role:"s",tier:"B",bg:"linear-gradient(135deg,#001518,#002530)",
+   skill:"Gear Recycle",sd:"Replenishes armor durability by 20 points per kill.",
+   str:["Free armor repair on every kill — huge long-term sustain benefit","Passive — completely automatic on each elimination","Keeps armor at full durability in long fight sequences"],
+   wk:["Requires kills to activate — useless if you are missing shots","No healing or direct offensive capability","Armor repair is wasted if you already have full armor"],
+   counters:["Characters who deal armor-bypass damage reduce the benefit significantly"],
+   pairs:["Jota","Jai"],best:"Kill-hungry players in extended multi-squad fights where armor constantly degrades"},
+  {id:"nikita",n:"Nikita",em:"🔧",role:"a",tier:"C",bg:"linear-gradient(135deg,#0a0a00,#181800)",
+   skill:"Firearms Expert",sd:"SMG reload speed +25% (passive).",
+   str:["Passive faster SMG reload — always active without management","Useful for dedicated SMG rush playstyle players","Zero management required ever"],
+   wk:["Only affects SMG reload speed — very specific weapon type limitation","No combat or survivability benefit of any kind","Heavily outclassed by almost every other character in the game"],
+   counters:["AR and shotgun users face no counter to faster SMG reload whatsoever"],
+   pairs:["Jota","Caroline"],best:"Dedicated SMG rush players only — no value for any other playstyle"},
+  {id:"over",n:"Over",em:"🎪",role:"a",tier:"B",bg:"linear-gradient(135deg,#1a001a,#2e002e)",
+   skill:"Spiked Up",sd:"After using EP, increases movement speed +5% for a short duration.",
+   str:["Speed burst after healing creates unpredictable movement patterns","Pairs with EP-generating characters for constant procs","Passive proc — easy to trigger consistently"],
+   wk:["Requires EP usage to activate — dependent on item availability","Speed boost is small and brief in duration","Outclassed by Kelly and Alok for pure movement speed"],
+   counters:["Characters who deny healing deny the speed proc entirely"],
+   pairs:["K","Miguel"],best:"EP-heavy builds where you constantly regenerate and use EP items"},
+  {id:"dreki",n:"Dreki",em:"🐉",role:"r",tier:"B",bg:"linear-gradient(135deg,#0a1500,#142200)",
+   skill:"Dragon Glare",sd:"Can track enemies using medkits within 30m. Also denies enemy HP recovery during tracking.",
+   str:["Reveals healing enemies through obstacles and cover","Denying HP recovery forces enemies to fight at a disadvantage","Useful in post-fight hunting scenarios to finish weakened enemies"],
+   wk:["Only detects medkit users — other healing sources not tracked","30m short range limits usefulness significantly","No direct combat advantage in the actual fight"],
+   counters:["Characters without medkit reliance like K, Alok, and Leon bypass entirely"],
+   pairs:["Moco","Clu"],best:"Hunting injured enemies after winning initial team fights convincingly"},
+  {id:"alvaro",n:"Alvaro",em:"💥",role:"a",tier:"B",bg:"linear-gradient(135deg,#1e0a00,#321200)",
+   skill:"Art of Demolition",sd:"Explosive weapon damage area +6-12%. Damage outside blast zone +15-35%.",
+   str:["Massively amplified grenade and launcher damage","Splash radius increase makes near-misses still hurt significantly","Good in coordinated explosive loadout builds"],
+   wk:["Only benefits explosive weapons — very situational specific loadout","No defensive or movement benefit whatsoever","Requires carrying specific weapons to use the skill at all"],
+   counters:["Characters with Gloo Walls effectively mitigate most explosive damage"],
+   pairs:["Steffie"],best:"Grenade-heavy specialist plays and explosive weapon dedicated builds"},
+  {id:"maro",n:"Maro",em:"🏹",role:"r",tier:"B",bg:"linear-gradient(135deg,#0a0010,#150020)",
+   skill:"Falcon Fervor",sd:"Damage increases with distance. Damage to enemies marked by allies +1-3.5%.",
+   str:["Long-range bonus damage rewards patient positioning","Synergizes with Moco for marked enemy bonus damage","Passive — always active in any ranged fight"],
+   wk:["Reversed penalty — shorter range means less damage which hurts early","No close combat advantage at all","Passive only — no active skill to use strategically in fights"],
+   counters:["Rushing Maro at close range completely negates all damage bonuses"],
+   pairs:["Moco","Laura"],best:"Long-range patient sniper players working in coordinated squad positions"},
+  {id:"santino",n:"Santino",em:"🎨",role:"r",tier:"B",bg:"linear-gradient(135deg,#0f000f,#1a001a)",
+   skill:"Replica",sd:"Creates a replica of a Gloo Wall that can walk toward enemies as a walking decoy.",
+   str:["Distraction tool — enemies waste shots on the decoy","Can be used to scout enemy positions safely","Forces enemies to reveal their position by reacting"],
+   wk:["Easily identified as fake by experienced players immediately","Very short effective range for the decoy walk","No actual damage or healing benefit whatsoever"],
+   counters:["Experienced players ignore replicas and push the real player"],
+   pairs:["Alok","Clu"],best:"Psychological warfare and distraction plays in competitive ranked modes"},
+  {id:"snowelle",n:"Snowelle",em:"❄️",role:"s",tier:"B",bg:"linear-gradient(135deg,#001525,#002240)",
+   skill:"Frozen Barrier",sd:"Creates an ice barrier that slows enemies who pass through it.",
+   str:["Slowed enemies become very easy targets for your squad","Creates choke point control in narrow corridors","Free positioning and area control tool"],
+   wk:["Ice barrier is visible — enemies simply go around it","Short duration and limited effective range","No direct healing or damage benefit of any kind"],
+   counters:["Any character with speed boost moves through the slow very quickly"],
+   pairs:["Skyler","Alok"],best:"Defensive choke point control play in building-heavy environments"},
+  {id:"bonaga",n:"Bonaga",em:"🎵",role:"sp",tier:"B",bg:"linear-gradient(135deg,#001010,#001818)",
+   skill:"Helping Hands",sd:"When reviving a teammate, both the reviver and the revived gain healing over time.",
+   str:["Double HoT during revive creates stronger position after reviving","Encourages aggressive reviving when teammates are down","Pairs well with fast revive characters like Thiva"],
+   wk:["Only activates during revives — zero benefit in solo moments","No direct combat capability at all","Very situational in practice"],
+   counters:["Stopping revives prevents all skill benefit from activating"],
+   pairs:["Thiva","Alok"],best:"Squad focused players who frequently revive teammates in active combat situations"},
+  {id:"kassie",n:"Kassie",em:"💫",role:"r",tier:"B",bg:"linear-gradient(135deg,#10000a,#1c0012)",
+   skill:"Paranoia",sd:"Scanning active: reveals enemies within 30m at regular intervals.",
+   str:["Periodic enemy reveals in close range areas","Good for clearing buildings room by room methodically","Passive timing reduces the management burden on the player"],
+   wk:["Only 30m range — very limited usefulness on open maps","Enemies outside detection range remain completely invisible","No direct combat advantage beyond information"],
+   counters:["Long-range engagement completely bypasses the 30m scan range"],
+   pairs:["Clu","Moco"],best:"Building and close-range fights where 30m range covers all engagement distances"},
+  {id:"ankhor",n:"Ankhor",em:"⚓",role:"s",tier:"B",bg:"linear-gradient(135deg,#001010,#001e22)",
+   skill:"Hard Boiled",sd:"After receiving damage, reduces subsequent incoming damage for 3 seconds.",
+   str:["Passive damage reduction after taking first hit — always triggers","Good for absorbing burst combo sequences from enemies","Auto-activates without any management from the player"],
+   wk:["Only activates after taking damage — first hit is always full damage","Short 3 second window expires very quickly","Outclassed by characters with active survivability skills"],
+   counters:["First shot one-tap characters like Shirou deal full damage before reduction"],
+   pairs:["Alok","K"],best:"Tanky frontline players who expect to take first hits before returning fire"},
+  {id:"lila",n:"Lila",em:"🌙",role:"r",tier:"B",bg:"linear-gradient(135deg,#080010,#100018)",
+   skill:"Trapping Gaze",sd:"Reveals a small area and slows enemies caught in the gaze trap.",
+   str:["Slowing enemies creates a huge burst window for your squad","Area reveal forces enemies completely out of cover","Good for coordinated ambush setups"],
+   wk:["Active skill requires very precise placement to be effective","Experienced enemies learn to avoid the gaze zones quickly","Short range limits use significantly on open maps"],
+   counters:["Fast movement characters like Kelly and Tatsuya escape the slow quickly"],
+   pairs:["Clu","Moco"],best:"Ambush setups in buildings and tight corridor fights where placement is easy"}
+];
+
+// BUILD CHARACTER CARDS
+function buildChars(){
+  var grid=document.getElementById("cgrid");
+  if(!grid) return;
+  var roleLbl={a:"Aggressive",s:"Survival",sp:"Support",r:"Recon"};
+  var roleCls={a:"r-a",s:"r-s",sp:"r-sp",r:"r-r"};
+  var html="";
+  for(var i=0;i<CHARS.length;i++){
+    var c=CHARS[i];
+    var strItems="",wkItems="",counterItems="",pairItems="";
+    for(var j=0;j<c.str.length;j++) strItems+='<div class="col-item"><div class="ci-dot cid-g"></div><span>'+c.str[j]+'</span></div>';
+    for(var j=0;j<c.wk.length;j++) wkItems+='<div class="col-item"><div class="ci-dot cid-r"></div><span>'+c.wk[j]+'</span></div>';
+    for(var j=0;j<c.counters.length;j++) counterItems+='<span class="cpill">'+c.counters[j]+'</span>';
+    for(var j=0;j<c.pairs.length;j++) pairItems+='<span class="pair-pill">'+c.pairs[j]+'</span>';
+    html+='<div class="char-card" id="cc_'+c.id+'" data-role="'+c.role+'" onclick="togChar(\''+c.id+'\')">'
+      +'<div class="cc-photo" style="background:'+c.bg+'">'
+      +'<div class="role-pos '+roleCls[c.role]+'">'+roleLbl[c.role]+'</div>'
+      +'<div class="cc-photo-em">'+c.em+'</div>'
+      +'<div class="tier-pos t-'+c.tier+'">'+c.tier+'</div>'
+      +'<div class="cc-photo-gradient"></div>'
+      +'</div>'
+      +'<div class="cc-name-row">'
+      +'<div class="cc-nm">'+c.n+'</div>'
+      +'<div class="cc-skill-line">'+c.skill+'</div>'
+      +'<div class="cc-skill-desc">'+c.sd+'</div>'
+      +'</div>'
+      +'<div class="cc-cols">'
+      +'<div class="cc-col"><div class="col-title str">Strengths</div>'+strItems+'</div>'
+      +'<div class="cc-col"><div class="col-title wk">Weaknesses</div>'+wkItems+'</div>'
+      +'</div>'
+      +'<div class="cc-counters">'
+      +'<div class="counter-lbl">Countered By</div>'
+      +'<div class="counter-pills">'+counterItems+'</div>'
+      +'</div>'
+      +'<div class="cc-detail" id="det_'+c.id+'">'
+      +'<div class="cc-di">'
+      +'<div class="det-lbl">Best Used When</div>'
+      +'<div class="det-item"><div class="di-dot"></div>'+c.best+'</div>'
+      +'<div class="det-lbl" style="margin-top:12px">Pairs Best With</div>'
+      +'<div class="pairs-row">'+pairItems+'</div>'
+      +'</div>'
+      +'</div>'
+      +'</div>';
+  }
+  grid.innerHTML=html;
+  document.getElementById("ccount").textContent=CHARS.length;
+}
+
+function togChar(id){
+  var card=document.getElementById("cc_"+id);
+  var was=card.classList.contains("exp");
+  var cards=document.querySelectorAll(".char-card");
+  for(var i=0;i<cards.length;i++) cards[i].classList.remove("exp");
+  if(!was) card.classList.add("exp");
+}
+
+function filterC(btn,role){
+  var filters=document.querySelectorAll(".cf");
+  for(var i=0;i<filters.length;i++) filters[i].classList.remove("on");
+  btn.classList.add("on");
+  var cards=document.querySelectorAll(".char-card");
+  var count=0;
+  for(var i=0;i<cards.length;i++){
+    var show=(role==="all"||cards[i].dataset.role===role);
+    cards[i].classList.toggle("hidden",!show);
+    if(show) count++;
+  }
+  document.getElementById("ccount").textContent=count;
+}
+
+// TAB SWITCHING
+function swTab(id){
+  var tabIds=["analyze","chars","progress"];
+  for(var i=0;i<tabIds.length;i++){
+    var tb=document.getElementById("tab-"+tabIds[i]);
+    var pn=document.getElementById("panel-"+tabIds[i]);
+    if(tb) tb.classList.remove("on");
+    if(pn) pn.style.display="none";
+  }
+  var selTab=document.getElementById("tab-"+id);
+  var selPanel=document.getElementById("panel-"+id);
+  if(selTab) selTab.classList.add("on");
+  if(selPanel) selPanel.style.display="block";
+  if(id==="progress") renderProgressPanel();
+}
+
+// FILE HANDLING
+var uz=document.getElementById("uz");
+uz.addEventListener("dragover",function(e){e.preventDefault();uz.classList.add("over");});
+uz.addEventListener("dragleave",function(){uz.classList.remove("over");});
+uz.addEventListener("drop",function(e){
+  e.preventDefault();uz.classList.remove("over");
+  var f=e.dataTransfer.files[0];
+  if(f&&f.type.indexOf("video")===0) loadVid(f);
+});
+function handleFile(e){var f=e.target.files[0];if(f) loadVid(f);}
+function loadVid(file){
+  var err=document.getElementById("ferr");err.style.display="none";
+  if(file.size>200*1024*1024){document.getElementById("ferrm").textContent="File too large — please use a clip under 200MB.";err.style.display="block";return;}
+  var v=document.getElementById("vel");v.src=URL.createObjectURL(file);
+  document.getElementById("vname").textContent=file.name.length>32?file.name.substring(0,30)+"...":file.name;
+  document.getElementById("vwrap").style.display="block";
+  document.getElementById("abtn").style.display="block";
+  v.onloadedmetadata=function(){document.getElementById("vmeta").textContent=Math.round(v.duration)+"s · "+(file.size/1024/1024).toFixed(1)+"MB";};
+}
+function chgV(){document.getElementById("fi").value="";document.getElementById("fi").click();}
+
+// FRAME EXTRACTION
+function seekTo(v,t){
+  return new Promise(function(resolve){
+    function h(){v.removeEventListener("seeked",h);setTimeout(resolve,150);}
+    v.addEventListener("seeked",h);
+    v.currentTime=t;
+  });
+}
+async function extractFrames(v){
+  var cv=document.getElementById("canvas"),ctx=cv.getContext("2d");
+  var dur=v.duration;
+  var n=dur<8?3:dur<25?4:5;
+  var frames=[],fdata=[];
+  for(var i=0;i<n;i++){
+    await seekTo(v,(dur/(n+1))*(i+1));
+    cv.width=v.videoWidth||640;cv.height=v.videoHeight||360;
+    ctx.drawImage(v,0,0);
+    var d=cv.toDataURL("image/jpeg",0.65);
+    frames.push(d);fdata.push(d.split(",")[1]);
+    var lf=document.createElement("div");lf.className="lf";lf.style.animationDelay=(i*0.1)+"s";
+    var img=document.createElement("img");img.src=d;lf.appendChild(img);
+    document.getElementById("lframes").appendChild(lf);
+  }
+  return {frames:frames,fdata:fdata,n:n};
+}
+
+// ANALYSIS
+async function analyze(){
+  // Check API key first
+  if(!ANTHROPIC_API_KEY || ANTHROPIC_API_KEY === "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"){
+    var err=document.getElementById("ferr");
+    document.getElementById("ferrm").textContent="No API key found — open this file in Notepad, find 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 and replace it with your Anthropic API key.";
+    err.style.display="block";
+    return;
+  }
+  document.getElementById("uz").style.display="none";
+  document.getElementById("vwrap").style.display="none";
+  document.getElementById("abtn").style.display="none";
+  document.getElementById("ferr").style.display="none";
+  document.getElementById("ldg").style.display="block";
+  document.getElementById("lframes").innerHTML="";
+  var v=document.getElementById("vel");
+  document.getElementById("lstep").textContent="Extracting frames from your clip...";
+  var res=await extractFrames(v);
+  var frames=res.frames,fdata=res.fdata,n=res.n;
+  document.getElementById("lstep").textContent="AI Coach analyzing your gameplay...";
+
+  var sys="You are a professional Free Fire gameplay coach. Analyze only what you can ACTUALLY SEE in the frames provided.\n\nSTRICT RULES:\n- ONLY mention mistakes you can clearly see happening in the frames\n- If gameplay looks clean and correct — say so. DO NOT invent problems\n- Scores must reflect what you actually observe. Good gameplay = high scores\n- mistakes array must be EMPTY [] if you see no clear mistakes\n- Every point must be specific: mention exactly what frame showed it\n- Never repeat generic advice. Every sentence must be about THIS specific clip\n- verdict: one honest sentence about what you actually saw\n- closing: 2-3 sentences of real coaching based on what you observed\n\nFree Fire context: Gloo Walls = deployable cover (tap to place instantly), Zone = shrinking safe zone, HUD shows HP bar top-left, ammo bottom-right, minimap top-right, skill buttons bottom-left. Good play = using cover, rotating early, using character skills, staying mobile.\n\nReturn ONLY this JSON:\n{\"overall\":<honest 0-100 based on what you see>,\"verdict\":\"one specific honest sentence about this clip\",\"mistakes\":[{\"title\":\"specific mistake title\",\"desc\":\"exactly what you saw in the frames\",\"tip\":\"one specific actionable fix\"}],\"improvements\":[{\"title\":\"area to improve\",\"desc\":\"what you noticed\",\"tip\":\"specific action to take\"}],\"strengths\":[{\"title\":\"what they did well\",\"desc\":\"what you saw them do correctly\"}],\"closing\":\"honest 2-3 sentence coaching summary of this specific gameplay\"}";
+
+  var content=[{type:"text",text:"These are "+n+" frames from a Free Fire gameplay clip. Analyze ONLY what you can actually see. Be specific and honest."}];
+  for(var i=0;i<fdata.length;i++){
+    if(fdata[i] && fdata[i].length > 100){
+      content.push({type:"image",source:{type:"base64",media_type:"image/jpeg",data:fdata[i]}});
+    }
+  }
+  if(content.length < 2){
+    document.getElementById("ldg").style.display="none";
+    document.getElementById("uz").style.display="block";
+    var err=document.getElementById("ferr");
+    document.getElementById("ferrm").textContent="Could not extract frames from this video. Please try a different clip.";
+    err.style.display="block";
+    return;
+  }
+
+  var data=null;
+  try{
+    var response=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json",
+        "x-api-key":ANTHROPIC_API_KEY,
+        "anthropic-version":"2023-06-01",
+        "anthropic-dangerous-direct-browser-iab":"true"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",
+        max_tokens:1500,
+        system:sys,
+        messages:[{role:"user",content:content}]
+      })
+    });
+    if(!response.ok){
+      var errStatus = response.status;
+      if(errStatus===401) throw new Error("401: API key missing or invalid");
+      if(errStatus===429) throw new Error("429: Too many requests — wait a moment and try again");
+      if(errStatus===500) throw new Error("500: Anthropic server error — try again");
+      throw new Error(errStatus+": Request failed");
+    }
+    var json=await response.json();
+    if(json.error) throw new Error(json.error.message||"API error");
+    var txt=json.content.map(function(c){return c.text||"";}).join("").trim();
+    if(!txt) throw new Error("Empty response from AI");
+    txt=txt.replace(/```json/g,"").replace(/```/g,"").trim();
+    var jsonStart=txt.indexOf("{");
+    var jsonEnd=txt.lastIndexOf("}");
+    if(jsonStart===-1||jsonEnd===-1) throw new Error("Invalid JSON response");
+    txt=txt.substring(jsonStart,jsonEnd+1);
+    data=JSON.parse(txt);
+    if(typeof data.overall!=="number"||data.overall<0||data.overall>100) data.overall=70;
+  }catch(e){
+    console.warn("API error:",e);
+    document.getElementById("ldg").style.display="none";
+    document.getElementById("uz").style.display="block";
+    document.getElementById("abtn").style.display="none";
+    var errEl=document.getElementById("ferr");
+    if(e.message && e.message.indexOf("Failed to fetch")!==-1){
+      document.getElementById("ferrm").textContent="Connection failed — check your internet and try again.";
+    } else if(e.message && e.message.indexOf("401")!==-1){
+      document.getElementById("ferrm").textContent="API key missing or invalid — add your Anthropic API key first.";
+    } else {
+      document.getElementById("ferrm").textContent="Analysis failed: "+(e.message||"Unknown error")+". Please try again.";
+    }
+    errEl.style.display="block";
+    return;
+  }
+  renderResults(data,frames);
+}
+
+function getFallback(){
+  return {
+    overall: 0,
+    verdict: "API key required — add your Anthropic API key to get real coaching.",
+    mistakes: [{
+      title: "API Key Not Set",
+      desc: "The AI coaching requires an Anthropic API key to analyze your gameplay. Without it no real analysis can happen.",
+      tip: "Go to console.anthropic.com, create an account, get your API key and add it to the app."
+    }],
+    improvements: [],
+    strengths: [],
+    closing: "Add your Anthropic API key to unlock real AI coaching. Go to console.anthropic.com to get started."
+  };
+}
+
+function sCol(v){
+  if(v>=75) return "var(--green)";
+  if(v>=50) return "#FFD166";
+  return "var(--pink)";
+}
+
+function renderResults(data,frames){
+  document.getElementById("ldg").style.display="none";
+  var el=document.getElementById("results");
+  el.style.display="block";
+  var ov=Math.min(100,Math.max(0,data.overall||65));
+  var oc=sCol(ov);
+
+  var framesHTML="";
+  for(var i=0;i<frames.length;i++){
+    framesHTML+='<div class="fc"><img src="'+frames[i]+'"/><div class="ftag">F'+(i+1)+'</div></div>';
+  }
+  var mistakesHTML="";
+  var mArr=data.mistakes||[];
+  for(var i=0;i<mArr.length;i++){
+    var m=mArr[i];
+    var notLast=i<mArr.length-1;
+    mistakesHTML+='<div class="fi"><div class="fi-l"><div class="fd r"></div>'+(notLast?'<div class="fln"></div>':'')+' </div>'
+      +'<div><div class="fi-t">'+m.title+'</div><div class="fi-d">'+m.desc+'</div>'
+      +(m.tip?'<div class="fi-tip">'+m.tip+'</div>':'')+'</div></div>';
+  }
+  var impHTML="";
+  var impArr=data.improvements||[];
+  for(var i=0;i<impArr.length;i++){
+    var m=impArr[i];
+    var notLast=i<impArr.length-1;
+    impHTML+='<div class="fi"><div class="fi-l"><div class="fd y"></div>'+(notLast?'<div class="fln"></div>':'')+' </div>'
+      +'<div><div class="fi-t">'+m.title+'</div><div class="fi-d">'+m.desc+'</div>'
+      +(m.tip?'<div class="fi-tip">'+m.tip+'</div>':'')+'</div></div>';
+  }
+  var strHTML="";
+  var strArr=data.strengths||[];
+  for(var i=0;i<strArr.length;i++){
+    var m=strArr[i];
+    var notLast=i<strArr.length-1;
+    strHTML+='<div class="fi"><div class="fi-l"><div class="fd g"></div>'+(notLast?'<div class="fln"></div>':'')+' </div>'
+      +'<div><div class="fi-t">'+m.title+'</div><div class="fi-d">'+m.desc+'</div></div></div>';
+  }
+  el.innerHTML=
+    '<div class="r-hero">'
+    +'<div class="r-top" style="flex-direction:column;gap:8px">'
+    +'<div style="display:flex;align-items:center;justify-content:space-between">'
+    +'<div class="r-title">Coaching Report</div>'
+    +'<div class="r-tag">SkillForge AI</div>'
+    +'</div>'
+    +'<div class="r-verd" style="font-size:15px;color:var(--w);font-weight:500;padding:12px 16px;background:rgba(0,245,255,0.05);border-left:2px solid var(--cyan)">'+(data.verdict||'')+'</div>'
+    +'</div>'
+    +'</div>'
+    +'<div class="slbl">Frames Captured</div>'
+    +'<div class="frow">'+framesHTML+'</div>'
+
+    +'<div class="slbl" style="margin-top:24px">Full Report</div>'
+    +'<div class="ccard"><div class="cc-h"><span>⚠️</span><span class="cc-t">Critical Mistakes</span><span class="bdg b-r">'+mArr.length+' Found</span></div><div class="cc-bd">'+mistakesHTML+'</div></div>'
+    +'<div class="ccard"><div class="cc-h"><span>📈</span><span class="cc-t">How to Improve</span><span class="bdg b-y">Action Plan</span></div><div class="cc-bd">'+impHTML+'</div></div>'
+    +'<div class="ccard"><div class="cc-h"><span>✅</span><span class="cc-t">What You Are Doing Right</span><span class="bdg b-g">Keep It Up</span></div><div class="cc-bd">'+strHTML+'</div></div>'
+    +'<div class="vbox"><p>'+(data.closing||'')+'</p></div>'
+    +'<button class="rbtn" onclick="resetApp()">Back — Analyze Another Clip</button>';
+  saveAnalysis(data);
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      var ob=document.getElementById("obar");
+      if(ob) ob.style.width=ov+"%";
+
+    },120);
+  });
+}
+
+function resetApp(){
+  document.getElementById("results").style.display="none";
+  document.getElementById("results").innerHTML="";
+  document.getElementById("uz").style.display="block";
+  document.getElementById("vwrap").style.display="none";
+  document.getElementById("abtn").style.display="none";
+  document.getElementById("lframes").innerHTML="";
+  document.getElementById("fi").value="";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+function shareApp(){
+  var url = window.location.href;
+  var title = "SkillForge AI — Free Fire AI Coaching";
+  var text = "Analyze your Free Fire gameplay with AI and get personalized coaching tips!";
+  if(navigator.share){
+    navigator.share({title:title,text:text,url:url}).catch(function(){});
+  } else {
+    var tmp=document.createElement("textarea");
+    tmp.value=url;document.body.appendChild(tmp);tmp.select();
+    document.execCommand("copy");document.body.removeChild(tmp);
+    var t=document.getElementById("share-toast");
+    t.classList.add("show");
+    setTimeout(function(){t.classList.remove("show");},2500);
+  }
+}
+
+
+
+
+
+// ═══════════════════════════════════════════════════
+// DATA STORAGE HELPERS
+// ═══════════════════════════════════════════════════
+function sfGet(key, def){
+  try{ var v=localStorage.getItem(key); return v?JSON.parse(v):def; }catch(e){ return def; }
+}
+function sfSet(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+}
+
+// ═══════════════════════════════════════════════════
+// SAVE ANALYSIS — called after every successful analysis
+// ═══════════════════════════════════════════════════
+function saveAnalysis(data){
+  var analyses = sfGet("sf_analyses", []);
+  var entry = {
+    date: new Date().toISOString(),
+    overall: data.overall||0,
+    scores: {
+      positioning: (data.scores.positioning||{}).v||0,
+      gloo: (data.scores.gloo||{}).v||0,
+      combat: (data.scores.combat||{}).v||0,
+      movement: (data.scores.movement||{}).v||0,
+      zone: (data.scores.zone||{}).v||0,
+      survival: (data.scores.survival||{}).v||0
+    },
+    mistakeCount: (data.mistakes||[]).length,
+    verdict: data.verdict||""
+  };
+  analyses.push(entry);
+  // Keep last 50
+  if(analyses.length > 50) analyses = analyses.slice(-50);
+  sfSet("sf_analyses", analyses);
+  checkBadges(entry, analyses);
+  updateStreakOnAnalysis();
+}
+
+// ═══════════════════════════════════════════════════
+// BADGES SYSTEM
+// ═══════════════════════════════════════════════════
+var ALL_BADGES = [
+  {id:"first_clip",   icon:"🎬", name:"First Blood",      desc:"Uploaded your first clip for analysis",          check: function(e,all){ return all.length>=1; }},
+  {id:"five_clips",   icon:"📹", name:"Film Student",     desc:"Analyzed 5 gameplay clips",                      check: function(e,all){ return all.length>=5; }},
+  {id:"ten_clips",    icon:"🎖️", name:"Dedicated",        desc:"Analyzed 10 gameplay clips",                     check: function(e,all){ return all.length>=10; }},
+  {id:"twenty_clips", icon:"👑", name:"Veteran",          desc:"Analyzed 20 gameplay clips",                     check: function(e,all){ return all.length>=20; }},
+  {id:"combat_80",    icon:"🎯", name:"Sharp Shooter",    desc:"Combat score of 80 or above",                    check: function(e){ return e.scores.combat>=80; }},
+  {id:"gloo_80",      icon:"🧱", name:"Gloo Wall Master", desc:"Gloo Wall score of 80 or above",                 check: function(e){ return e.scores.gloo>=80; }},
+  {id:"movement_80",  icon:"🏃", name:"Speed Demon",      desc:"Movement score of 80 or above",                  check: function(e){ return e.scores.movement>=80; }},
+  {id:"survival_80",  icon:"💚", name:"Survivor",         desc:"Survival score of 80 or above",                  check: function(e){ return e.scores.survival>=80; }},
+  {id:"zone_80",      icon:"🔵", name:"Zone King",        desc:"Zone Play score of 80 or above",                 check: function(e){ return e.scores.zone>=80; }},
+  {id:"position_80",  icon:"📍", name:"Tactical Mind",    desc:"Positioning score of 80 or above",               check: function(e){ return e.scores.positioning>=80; }},
+  {id:"overall_85",   icon:"🔥", name:"On Fire",          desc:"Overall score of 85 or above",                   check: function(e){ return e.overall>=85; }},
+  {id:"overall_90",   icon:"💎", name:"Elite Player",     desc:"Overall score of 90 or above",                   check: function(e){ return e.overall>=90; }},
+  {id:"no_mistakes",  icon:"⭐", name:"Perfect Round",    desc:"Analysis with zero mistakes found",              check: function(e){ return e.mistakeCount===0; }},
+  {id:"all_70",       icon:"🏆", name:"All Rounder",      desc:"All skills above 70 in one analysis",            check: function(e){ var s=e.scores; return s.positioning>=70&&s.gloo>=70&&s.combat>=70&&s.movement>=70&&s.zone>=70&&s.survival>=70; }},
+  {id:"streak_3",     icon:"🔄", name:"Hat Trick",        desc:"3 day analysis streak",                          check: function(e,all,streak){ return streak>=3; }},
+  {id:"streak_7",     icon:"🌟", name:"Week Warrior",     desc:"7 day analysis streak",                          check: function(e,all,streak){ return streak>=7; }}
+];
+
+function checkBadges(entry, allAnalyses){
+  var earned = sfGet("sf_badges", []);
+  var streak = sfGet("sf_streak", {count:0}).count;
+  var newBadges = [];
+  ALL_BADGES.forEach(function(badge){
+    if(earned.indexOf(badge.id) === -1){
+      var unlocked = false;
+      try{ unlocked = badge.check(entry, allAnalyses, streak); }catch(e){}
+      if(unlocked){
+        earned.push(badge.id);
+        newBadges.push(badge);
+      }
+    }
+  });
+  sfSet("sf_badges", earned);
+  if(newBadges.length > 0){
+    showBadgeToast(newBadges);
+  }
+}
+
+function showBadgeToast(badges){
+  var existing = document.getElementById("badge-toast");
+  if(existing) existing.remove();
+  var t = document.createElement("div");
+  t.id = "badge-toast";
+  t.style.cssText = "position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:700;background:rgba(0,0,0,0.9);border:1px solid rgba(255,209,102,0.4);color:#FFD166;padding:14px 24px;font-family:Audiowide,monospace;font-size:11px;letter-spacing:2px;text-align:center;backdrop-filter:blur(12px);animation:fadeUp .3s ease;max-width:90vw;";
+  t.innerHTML = "🏅 BADGE UNLOCKED: " + badges.map(function(b){ return b.icon+" "+b.name; }).join(" · ");
+  document.body.appendChild(t);
+  setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 4000);
+}
+
+// ═══════════════════════════════════════════════════
+// STREAK SYSTEM
+// ═══════════════════════════════════════════════════
+function updateStreakOnAnalysis(){
+  var today = new Date().toDateString();
+  var streak = sfGet("sf_streak", {lastDate:"", count:0});
+  var yesterday = new Date(Date.now() - 86400000).toDateString();
+  if(streak.lastDate === today){
+    // Already counted today
+    return;
+  } else if(streak.lastDate === yesterday){
+    streak.count += 1;
+  } else {
+    streak.count = 1;
+  }
+  streak.lastDate = today;
+  sfSet("sf_streak", streak);
+}
+
+function getStreak(){
+  var streak = sfGet("sf_streak", {lastDate:"", count:0});
+  var today = new Date().toDateString();
+  var yesterday = new Date(Date.now() - 86400000).toDateString();
+  // If last activity was not today or yesterday, reset streak display
+  if(streak.lastDate !== today && streak.lastDate !== yesterday){
+    return 0;
+  }
+  return streak.count;
+}
+
+// ═══════════════════════════════════════════════════
+// DAILY CHALLENGES
+// ═══════════════════════════════════════════════════
+var CHALLENGE_POOL = [
+  {text:"Survive the final top 5 circle without taking any damage", xp:150},
+  {text:"Get 3 kills using only SMG weapons in one match", xp:100},
+  {text:"Deploy Gloo Walls to survive at least 2 separate fights", xp:120},
+  {text:"Rotate to the CENTER of the safe zone every single time", xp:80},
+  {text:"Win a fight when your HP is below 30", xp:200},
+  {text:"Land in a hot drop location and survive to top 20", xp:150},
+  {text:"Eliminate an enemy through a Gloo Wall", xp:180},
+  {text:"Win a 1v2 or 1v3 fight in a single match", xp:250},
+  {text:"Finish an entire match without using any medkits", xp:200},
+  {text:"Get 5 or more kills in a single match", xp:150},
+  {text:"Use your character active skill in every fight you enter", xp:100},
+  {text:"Revive 2 or more teammates in one match", xp:120},
+  {text:"Collect full gear (level 3 vest and helmet) before any fight", xp:80},
+  {text:"Win a close-range fight using only a shotgun", xp:130},
+  {text:"Play an entire match staying inside the zone at all times", xp:100},
+  {text:"Get a kill from more than 100 metres away", xp:160},
+  {text:"Survive 3 zone collapses without losing any HP", xp:180},
+  {text:"Get a double kill in a single fight", xp:140},
+  {text:"Win a squad fight while being the last alive on your team", xp:300},
+  {text:"Finish in the top 5 without firing a single shot", xp:250},
+  {text:"Get a kill using a grenade or throwable", xp:120},
+  {text:"Use Gloo Walls to successfully escape a fight you are losing", xp:160},
+  {text:"Land, loot completely, and rotate to zone all within 2 minutes", xp:130},
+  {text:"Win a match as the squad MVP with highest damage", xp:200},
+  {text:"Get a headshot kill with a sniper rifle", xp:150},
+  {text:"Survive an ambush where 2 or more enemies attack you at once", xp:200},
+  {text:"Win 2 fights in a row without healing between them", xp:180},
+  {text:"Reach top 10 using only weapons you found on the ground (no airdrops)", xp:120},
+  {text:"Complete a match with 0 knocks (never go down)", xp:160},
+  {text:"Get 3 kills in the final circle", xp:180}
+];
+
+function getTodayChallenge(){
+  var today = new Date();
+  // Use date as seed to pick same challenge for everyone today
+  var seed = today.getFullYear()*10000 + (today.getMonth()+1)*100 + today.getDate();
+  var idx = seed % CHALLENGE_POOL.length;
+  return CHALLENGE_POOL[idx];
+}
+
+function isChallengeCompletedToday(){
+  var data = sfGet("sf_challenge", {date:"", completed:false, verified:false});
+  var today = new Date().toDateString();
+  // Must match today's date AND be marked as AI-verified
+  return data.date === today && data.completed === true && data.verified === true;
+}
+
+function clearOldChallengeData(){
+  // On every page load, if saved challenge is not from today - wipe it
+  var data = sfGet("sf_challenge", {date:"", completed:false});
+  var today = new Date().toDateString();
+  if(data.date !== today){
+    sfSet("sf_challenge", {date:"", completed:false, verified:false});
+  }
+}
+
+function completeChallenge(){
+  // Use hidden file input that is already in DOM
+  var input = document.getElementById("challenge-file-input");
+  if(!input){
+    input = document.createElement("input");
+    input.type = "file";
+    input.id = "challenge-file-input";
+    input.accept = "video/*";
+    input.style.cssText = "position:fixed;top:-100px;left:-100px;width:1px;height:1px;opacity:0;";
+    document.body.appendChild(input);
+  }
+  // Remove old listener and add fresh one
+  input.value = "";
+  var newInput = input.cloneNode(true);
+  input.parentNode.replaceChild(newInput, input);
+  newInput.addEventListener("change", function(e){
+    var file = e.target.files[0];
+    if(!file) return;
+    verifyChallengeWithClip(file);
+  });
+  newInput.click();
+}
+
+async function verifyChallengeWithClip(file){
+  var challenge = getTodayChallenge();
+  var overlay = document.getElementById("verify-overlay");
+  var statusEl = document.getElementById("verify-status");
+  overlay.style.display = "flex";
+  statusEl.textContent = "Extracting frames from your clip...";
+
+  // Extract frames
+  var url = URL.createObjectURL(file);
+  // Video MUST be in DOM for seeking to work in all browsers
+  var video = document.createElement("video");
+  video.src = url;
+  video.muted = true;
+  video.playsInline = true;
+  video.style.cssText = "position:fixed;top:-200px;left:-200px;width:1px;height:1px;opacity:0;";
+  document.body.appendChild(video);
+
+  await new Promise(function(r, rej){
+    video.onloadedmetadata = r;
+    video.onerror = function(){ rej(new Error("Video load failed")); };
+    video.load();
+    setTimeout(r, 8000); // timeout fallback
+  });
+
+  var canvas = document.createElement("canvas");
+  var ctx = canvas.getContext("2d");
+  var dur = video.duration || 10;
+  var frameCount = Math.min(4, Math.max(2, Math.floor(dur/3)));
+  var fdata = [];
+
+  for(var i=0; i<frameCount; i++){
+    await new Promise(function(r){
+      var t = (dur/(frameCount+1))*(i+1);
+      var done = false;
+      video.onseeked = function(){
+        if(done) return; done = true;
+        setTimeout(r, 200);
+      };
+      setTimeout(function(){ if(!done){ done=true; r(); } }, 3000);
+      video.currentTime = t;
+    });
+    canvas.width = Math.min(video.videoWidth||640, 640);
+    canvas.height = Math.min(video.videoHeight||360, 360);
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    var dataUrl = canvas.toDataURL("image/jpeg", 0.6);
+    if(dataUrl && dataUrl.length > 100){
+      fdata.push(dataUrl.split(",")[1]);
+    }
+  }
+  document.body.removeChild(video);
+  URL.revokeObjectURL(url);
+
+  if(fdata.length === 0){
+    document.getElementById("verify-overlay").style.display = "none";
+    showVerifyToast("Could not read video frames — please try a different clip.", false);
+    return;
+  }
+
+  statusEl.textContent = "AI is verifying your challenge...";
+
+  var sys = "You are a STRICT Free Fire challenge verifier. Your job is to verify whether a player actually completed a specific challenge by watching their gameplay frames.\n\nCHALLENGE TO VERIFY: \"" + challenge.text + "\"\n\nYOUR RULES:\n1. This must be REAL Free Fire gameplay — if it is any other game, video, or unrelated content return completed:false\n2. You must see CLEAR VISUAL EVIDENCE in the frames that the challenge was completed\n3. If the challenge says get 5 kills — you must see kill notifications or kill count showing 5+\n4. If the challenge says use Gloo Walls — you must see Gloo Walls being deployed\n5. If the challenge says survive final top 5 — you must see top 5 player count on HUD\n6. If the clip is too short, blurry, or does not show the relevant gameplay — return completed:false\n7. If you are NOT SURE — return completed:false. Only return completed:true when you are CERTAIN\n8. Do NOT be lenient. The player must prove it properly\n\nReturn ONLY valid JSON with no extra text:\n{\"completed\": true or false, \"reason\": \"one specific sentence describing exactly what you saw or did not see that determined your decision\"}";
+
+  var content = [{type:"text", text:"Did the player complete this challenge: " + challenge.text}];
+  for(var i=0; i<fdata.length; i++){
+    content.push({type:"image", source:{type:"base64", media_type:"image/jpeg", data:fdata[i]}});
+  }
+
+  try{
+    statusEl.textContent = "Connecting to AI...";
+    var response = await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json",
+        "x-api-key":ANTHROPIC_API_KEY,
+        "anthropic-version":"2023-06-01",
+        "anthropic-dangerous-direct-browser-iab":"true"},
+      body: JSON.stringify({
+        model:"claude-sonnet-4-20250514",
+        max_tokens:200,
+        system:sys,
+        messages:[{role:"user", content:content}]
+      })
+    });
+
+    if(!response.ok){
+      overlay.style.display = "none";
+      if(response.status === 401){
+        showVerifyToast("No API key — add your Anthropic API key to activate this feature.", false);
+      } else {
+        showVerifyToast("Server error " + response.status + " — please try again.", false);
+      }
+      return;
+    }
+
+    statusEl.textContent = "Reading AI response...";
+    var json = await response.json();
+
+    // Check for API errors in response body
+    if(json.error){
+      overlay.style.display = "none";
+      showVerifyToast("API Error: " + (json.error.message || "Unknown error"), false);
+      return;
+    }
+
+    var txt = json.content.map(function(c){return c.text||"";}).join("");
+    if(!txt || txt.trim() === ""){
+      overlay.style.display = "none";
+      showVerifyToast("AI returned empty response — please try again.", false);
+      return;
+    }
+
+    txt = txt.replace(/```json/g,"").replace(/```/g,"").trim();
+    var idx1 = txt.indexOf("{");
+    var idx2 = txt.lastIndexOf("}");
+    if(idx1 === -1 || idx2 === -1){
+      overlay.style.display = "none";
+      showVerifyToast("AI response error — please try again.", false);
+      return;
+    }
+    txt = txt.substring(idx1, idx2+1);
+
+    var result;
+    try{ result = JSON.parse(txt); }
+    catch(pe){
+      overlay.style.display = "none";
+      showVerifyToast("Could not read AI response — please try again.", false);
+      return;
+    }
+
+    overlay.style.display = "none";
+    if(result.completed === true){
+      var today = new Date().toDateString();
+      sfSet("sf_challenge", {date:today, completed:true, verified:true});
+      updateStreakOnAnalysis();
+      checkBadges({scores:{},overall:0,mistakeCount:0}, sfGet("sf_analyses",[]), getStreak());
+      showVerifyToast("Challenge Verified! " + (result.reason||"Well done!"), true);
+    } else {
+      showVerifyToast("Not verified: " + (result.reason||"The clip did not show the challenge being completed."), false);
+    }
+    renderProgressPanel();
+
+  } catch(e){
+    overlay.style.display = "none";
+    if(e.message && e.message.indexOf("Failed to fetch") !== -1){
+      showVerifyToast("No internet connection — check your connection and try again.", false);
+    } else {
+      showVerifyToast("Error: " + (e.message||"Something went wrong. Please try again."), false);
+    }
+    console.error("verifyChallengeWithClip error:", e);
+  }
+}
+
+function showVerifyToast(msg, success){
+  var t = document.getElementById("verify-toast");
+  t.textContent = (success?"✅ ":"❌ ") + msg;
+  t.style.borderColor = success?"rgba(57,255,20,0.4)":"rgba(255,45,120,0.4)";
+  t.style.color = success?"var(--green)":"var(--pink)";
+  t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 5000);
+}
+
+
+// ═══════════════════════════════════════════════════
+// RENDER PROGRESS PANEL
+// ═══════════════════════════════════════════════════
+function renderProgressPanel(){
+  var panel = document.getElementById("panel-progress");
+  if(!panel) return;
+
+  var analyses = sfGet("sf_analyses", []);
+  var earnedBadges = sfGet("sf_badges", []);
+  var streak = getStreak();
+  var challenge = getTodayChallenge();
+  var challengeDone = isChallengeCompletedToday();
+  var totalXP = analyses.length * 50 + earnedBadges.length * 100;
+
+  // Stats
+  var avgScore = 0;
+  var bestScore = 0;
+  if(analyses.length > 0){
+    var sum = 0;
+    for(var i=0;i<analyses.length;i++){
+      sum += analyses[i].overall;
+      if(analyses[i].overall > bestScore) bestScore = analyses[i].overall;
+    }
+    avgScore = Math.round(sum/analyses.length);
+  }
+
+  // Build badges HTML
+  var badgesHTML = "";
+  ALL_BADGES.forEach(function(badge){
+    var owned = earnedBadges.indexOf(badge.id) !== -1;
+    badgesHTML += '<div class="badge-item' + (owned?"":" badge-locked") + '" title="' + badge.desc + '">'
+      + '<div class="badge-icon">' + badge.icon + '</div>'
+      + '<div class="badge-name">' + badge.name + '</div>'
+      + '</div>';
+  });
+
+  // Build history HTML
+  var histHTML = "";
+  var recent = analyses.slice(-5).reverse();
+  if(recent.length === 0){
+    histHTML = '<div style="color:var(--sub);font-size:13px;text-align:center;padding:20px;">No analyses yet — upload your first clip!</div>';
+  } else {
+    recent.forEach(function(a){
+      var d = new Date(a.date);
+      var dateStr = d.getDate()+"/"+(d.getMonth()+1)+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2);
+      var col = a.overall>=75?"var(--green)":a.overall>=50?"#FFD166":"var(--pink)";
+      histHTML += '<div class="hist-item">'
+        + '<div class="hist-score" style="color:'+col+'">'+a.overall+'</div>'
+        + '<div class="hist-info"><div class="hist-verdict">'+a.verdict+'</div><div class="hist-date">'+dateStr+'</div></div>'
+        + '</div>';
+    });
+  }
+
+  panel.innerHTML =
+    // Stats row
+    '<div class="prog-stats">'
+      + '<div class="prog-stat"><div class="ps-val" style="color:var(--cyan)">'+analyses.length+'</div><div class="ps-lbl">Analyses</div></div>'
+      + '<div class="prog-stat"><div class="ps-val" style="color:#FFD166">'+avgScore+'</div><div class="ps-lbl">Avg Score</div></div>'
+      + '<div class="prog-stat"><div class="ps-val" style="color:var(--green)">'+bestScore+'</div><div class="ps-lbl">Best Score</div></div>'
+      + '<div class="prog-stat"><div class="ps-val" style="color:var(--violet)">'+streak+'</div><div class="ps-lbl">Day Streak 🔥</div></div>'
+      + '<div class="prog-stat"><div class="ps-val" style="color:#FFD166">'+totalXP+'</div><div class="ps-lbl">Total XP</div></div>'
+    + '</div>'
+
+    // Daily challenge
+    + '<div class="section-lbl">Daily Challenge</div>'
+    + '<div class="challenge-card' + (challengeDone?" challenge-done":"") + '">'
+      + '<div class="ch-top">'
+        + '<div class="ch-badge">' + (challengeDone?"✅":"⚡") + '</div>'
+        + '<div class="ch-info">'
+          + '<div class="ch-title">' + (challengeDone?"COMPLETED":"TODAY") + '</div>'
+          + '<div class="ch-text">' + challenge.text + '</div>'
+        + '</div>'
+        + '<div class="ch-xp">+'+challenge.xp+' XP</div>'
+      + '</div>'
+      + (!challengeDone?'<button class="ch-btn" onclick="completeChallenge()">Mark as Complete</button>'
+        :'<div class="ch-done-txt">Come back tomorrow for a new challenge!</div>')
+    + '</div>'
+
+    // Progress chart
+
+    // Recent history
+    + '<div class="section-lbl">Recent Analyses</div>'
+    + '<div class="hist-list">' + histHTML + '</div>'
+
+    // Badges
+    + '<div class="section-lbl">Badges (' + earnedBadges.length + '/' + ALL_BADGES.length + ')</div>'
+    + '<div class="badges-grid">' + badgesHTML + '</div>';
+
+  // Draw chart after render
+  setTimeout(drawProgressChart, 50);
+}
+
+
+// INIT
+clearOldChallengeData();
+buildChars();
+
+</script>
+
+<button class="share-btn" onclick="shareApp()">
+  <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+  Share
+</button>
+<div class="share-toast" id="share-toast">Link copied to clipboard</div>
+
+
+
+<div id="verify-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:800;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);">
+  <div style="text-align:center;padding:40px;">
+    <div style="width:60px;height:60px;margin:0 auto 20px;border-radius:50%;border:2px solid transparent;border-top-color:var(--cyan);border-right-color:rgba(176,96,255,0.6);animation:spin .8s linear infinite;"></div>
+    <div style="font-family:Audiowide,monospace;font-size:12px;letter-spacing:4px;color:var(--cyan);margin-bottom:10px;">VERIFYING CHALLENGE</div>
+    <div id="verify-status" style="font-size:14px;color:var(--off);">Analyzing your clip...</div>
+  </div>
+</div>
+<div id="verify-toast" style="position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(10px);z-index:900;background:rgba(0,0,0,0.92);border:1px solid;padding:14px 24px;font-family:Rajdhani,sans-serif;font-size:14px;font-weight:600;text-align:center;backdrop-filter:blur(12px);opacity:0;transition:all .3s;pointer-events:none;max-width:90vw;" class=""></div>
+<style>
+#verify-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.ch-btn{display:block;width:100%;margin-top:16px;padding:13px;background:rgba(0,245,255,0.06);border:1px solid rgba(0,245,255,0.3);color:var(--cyan);font-family:Audiowide,monospace;font-size:10px;letter-spacing:3px;cursor:pointer;text-transform:uppercase;transition:all .3s;font-weight:600;}
+.ch-btn:hover{background:rgba(0,245,255,0.14);box-shadow:0 0 20px rgba(0,245,255,0.1);}
+.ch-upload-note{font-size:12px;color:var(--sub);margin-top:8px;text-align:center;letter-spacing:1px;}
+</style>
+
+</body>
